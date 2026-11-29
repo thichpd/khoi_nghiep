@@ -155,9 +155,9 @@ SEED_PRODUCTS = [
         "name": "Chanh hương",
         "category": "Nông sản chế biến",
         "unit": "kg",
-        "price": 0,
-        "market_price": 0,
-        "image": "",
+        "price": 25,
+        "market_price": 25,
+        "image": "chanh_tuoi.jpg",
         "desc": "Đặc sản địa phương, cập nhật giá và nguồn cung sau khảo sát.",
         "stock": 0,
         "active": False
@@ -181,7 +181,7 @@ SEED_PRODUCTS = [
         "unit": "kg",
         "price": 38000,
         "market_price": 42000,
-        "image": "dau-den.jpg",
+        "image": "dau_den.jpg",
         "desc": "Đậu đen quê, hạt chắc, thích hợp nấu chè và nấu nước.",
         "stock": 30,
         "active": True
