@@ -43,7 +43,7 @@ def safe_write_json(path, data):
 
 SEED_PRODUCTS = [
     {"id":"bt_day","name":"Bánh tráng dày quê","category":"Bánh tráng","unit":"xấp","price":16000,"market_price":18000,"image":"banh_trang_day.png","desc":"Bánh tráng dày, phù hợp cuốn hoặc nướng tùy cách chế biến.","stock":30,"active":True},
-    {"id":"bt_mong","name":"Bánh tráng mỏng","category":"Bánh tráng","unit":"xấp","price":13000,"market_price":15000,"image":"banh_trang_mong.png","desc":"Bánh tráng mỏng, tiện dùng trong các món cuốn.","stock":30,"active":True},
+    {"id":"bt_mong","name":"Bánh tráng mỏng","category":"Bánh tráng","unit":"xấp","price":13000,"market_price":15000,"image":"banh_trang_mong.jpg","desc":"Bánh tráng mỏng, tiện dùng trong các món cuốn.","stock":30,"active":True},
     {"id":"buoi","name":"Bưởi da xanh","category":"Trái cây nhà vườn","unit":"kg","price":28000,"market_price":30000,"image":"buoi_da_xanh.png","desc":"Bưởi da xanh từ vườn quê Nghĩa Hành.","stock":20,"active":True},
     {"id":"chom_chom","name":"Chôm chôm","category":"Trái cây nhà vườn","unit":"kg","price":23000,"market_price":25000,"image":"chom_chom.jpg","desc":"Chôm chôm tươi theo mùa.","stock":20,"active":True},
     {"id":"chuoi_ngu","name":"Chuối ngự","category":"Trái cây nhà vườn","unit":"nải","price":20000,"market_price":22000,"image":"chuoi_ngu.jpg","desc":"Chuối ngự quê, thích hợp làm quà hoặc dùng trong gia đình.","stock":20,"active":True},
