@@ -496,31 +496,27 @@ h1 {font-size: 42px !important;}
 h2 {font-size: 34px !important;}
 h3 {font-size: 27px !important;}
 
-/* MENU 5 MỤC */
 /* MENU 5 MỤC TRÊN MỘT HÀNG */
+
 .stTabs [data-baseweb="tab-list"] {
     display: flex !important;
     flex-wrap: nowrap !important;
-    justify-content: center !important;
-    gap: 12px !important;
+    gap: 5px !important;
     width: 100% !important;
 }
 
 .stTabs [data-baseweb="tab"] {
     flex: 1 1 0 !important;
     min-width: 0 !important;
-    white-space: nowrap !important;
-    justify-content: center !important;
-    padding: 18px 5px !important;
-    min-height: 75px !important;
-    font-size: 23px !important;
+    min-height: 230px !important;
+    padding: 30px 3px !important;
+    font-size: 200px !important;
     font-weight: 900 !important;
 }
 
 .stTabs [data-baseweb="tab"] p {
-    font-size: 23px !important;
+    font-size: 200px !important;
     font-weight: 900 !important;
-    white-space: nowrap !important;
 }
 
 /* ĐIỆN THOẠI */
