@@ -51,6 +51,9 @@ SEED_PRODUCTS = [
     {"id":"sau_rieng","name":"Sầu riêng Nghĩa Hành","category":"Trái cây nhà vườn","unit":"kg","price":0,"market_price":0,"image":"","desc":"Sản phẩm theo mùa; liên hệ nhóm để xác nhận loại, giá và nguồn cung.","stock":0,"active":False},
     {"id":"combo_qua","name":"Giỏ quà đặc sản Nghĩa Hành","category":"Quà quê","unit":"giỏ","price":0,"market_price":0,"image":"","desc":"Kết hợp các sản phẩm địa phương theo nhu cầu và nguồn hàng thực tế.","stock":0,"active":False},
     {"id":"chanh_huong","name":"Chanh hương","category":"Nông sản chế biến","unit":"kg","price":0,"market_price":0,"image":"","desc":"Cập nhật giá và tình trạng cung ứng trước khi nhận đơn.","stock":0,"active":False},
+    {"id":"dau_den","name":"Đậu đen","category":"Nông sản","unit":"kg","price":0,"market_price":0,"image":"Dau-den.jpg","desc":"Đậu đen, phù hợp nấu chè, nấu nước hoặc nấu xôi.","stock":30,"active":True},
+    {"id":"dau_phung_ep","name":"Dầu phụng ép nguyên chất","category":"Dầu ăn","unit":"lít","price":0,"market_price":0,"image":"Dầu phụng ép nguyên chất.jpg","desc":"Dầu phụng ép nguyên chất, thơm vị đậu phụng, dùng để chiên, xào hoặc phi hành.","stock":30,"active":True},
+    {"id":"ga_vuon","name":"Gà vườn","category":"Thực phẩm tươi","unit":"kg","price":0,"market_price":0,"image":"Gà vườn.jpg","desc":"Gà vườn, phù hợp luộc, hấp, nướng hoặc kho.","stock":30,"active":True},
 ]
 
 def supabase_client():
