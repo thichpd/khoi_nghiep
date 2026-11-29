@@ -573,8 +573,6 @@ st.markdown("""
     <p>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</p>
 </div>
 """, unsafe_allow_html=True)
-# ================= GIAO DIỆN TIÊU ĐỀ VÀ MENU =================
-
 import streamlit as st
 
 # CSS MENU
@@ -729,7 +727,6 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
 }
 
 </style>
-""", unsafe_allow_html=True)
 # ================= KẾT THÚC CSS GIAO DIỆN TOÀN WEBSITE =================
 with st.sidebar:
     st.header("🌿 Quê Mình Nghĩa Hành")
