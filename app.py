@@ -455,40 +455,115 @@ bank_account = get_secret("BANK_ACCOUNT", "")
 bank_owner = get_secret("BANK_OWNER", "")
 bank_qr = get_secret("BANK_QR_IMAGE", "")
 
+
 st.markdown("""
 <style>
-.hero {
-    padding: 40px 20px;
-    border-radius: 22px;
-    background: linear-gradient(120deg, #174d2c, #3d8b50);
-    text-align: center;
-    margin-bottom: 20px;
+
+/* ===== TĂNG KÍCH THƯỚC TOÀN WEBSITE ===== */
+
+/* Chữ mặc định */
+html, body, [class*="st-"] {
+    font-size: 19px !important;
 }
-.hero h1 {
-    color: white !important;
-    font-size: 56px !important;
+
+/* Tiêu đề chính */
+h1 {
+    font-size: 42px !important;
     font-weight: 900 !important;
-    margin: 0 0 18px 0 !important;
 }
-.hero h2 {
-    color: #ffe08a !important;
-    font-size: 38px !important;
+
+/* Tiêu đề cấp 2 */
+h2 {
+    font-size: 34px !important;
     font-weight: 800 !important;
-    margin: 0 0 15px 0 !important;
 }
+
+/* Tiêu đề cấp 3 */
+h3 {
+    font-size: 27px !important;
+    font-weight: 750 !important;
+}
+
+/* Nội dung văn bản */
+p, label, li {
+    font-size: 19px !important;
+    line-height: 1.6 !important;
+}
+
+/* Nút bấm */
+.stButton button {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    min-height: 55px !important;
+    border-radius: 12px !important;
+}
+
+/* Ô nhập liệu */
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+    font-size: 19px !important;
+    min-height: 48px !important;
+}
+
+/* Hộp chọn */
+.stSelectbox div,
+.stMultiSelect div {
+    font-size: 18px !important;
+}
+
+/* Giá sản phẩm và nội dung nổi bật */
+.price {
+    font-size: 26px !important;
+    font-weight: 900 !important;
+}
+
+/* Tên sản phẩm */
+.product-name {
+    font-size: 23px !important;
+    font-weight: 800 !important;
+}
+
+/* Banner đầu trang */
+.hero h1 {
+    font-size: 64px !important;
+}
+
+.hero h2 {
+    font-size: 44px !important;
+}
+
 .hero p {
-    color: white !important;
-    font-size: 25px !important;
-    font-weight: 600 !important;
-    margin: 0 !important;
+    font-size: 28px !important;
 }
+
+/* Bảng dữ liệu */
+.stDataFrame, .stTable {
+    font-size: 18px !important;
+}
+
+/* Điện thoại */
 @media (max-width: 600px) {
-    .hero h1 {font-size: 34px !important;}
-    .hero h2 {font-size: 25px !important;}
-    .hero p {font-size: 17px !important;}
+    h1 { font-size: 32px !important; }
+    h2 { font-size: 27px !important; }
+    h3 { font-size: 23px !important; }
+
+    p, label, li {
+        font-size: 17px !important;
+    }
+
+    .stButton button {
+        font-size: 18px !important;
+    }
+
+    .hero h1 { font-size: 38px !important; }
+    .hero h2 { font-size: 27px !important; }
+    .hero p { font-size: 19px !important; }
 }
+
 </style>
 """, unsafe_allow_html=True)
+
 
 st.markdown("""
 <div class="hero">
