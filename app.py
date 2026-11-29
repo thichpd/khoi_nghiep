@@ -457,23 +457,15 @@ bank_name = get_secret("BANK_NAME", "")
 bank_account = get_secret("BANK_ACCOUNT", "")
 bank_owner = get_secret("BANK_OWNER", "")
 bank_qr = get_secret("BANK_QR_IMAGE", "")
-from pathlib import Path
+# HIỂN THỊ MÃ QR VIETINBANK
+if bank_qr:
+    st.subheader("📱 Quét mã QR để thanh toán")
 
-# ĐƯỜNG DẪN ẢNH QR
-bank_qr = get_secret("BANK_QR_IMAGE", "")
-
-BASE_DIR = Path(__file__).resolve().parent
-qr_path = BASE_DIR / bank_qr
-
-# HIỂN THỊ QR VIETINBANK
-if qr_path.is_file():
     st.image(
-        str(qr_path),
-        caption="Quét mã QR VietinBank để thanh toán",
+        bank_qr,
+        caption="Mã QR thanh toán VietinBank",
         width=280
     )
-else:
-    st.error(f"Không tìm thấy ảnh QR: {qr_path}")
 # ================= CSS GIAO DIỆN TOÀN WEBSITE =================
 
 st.markdown("""
