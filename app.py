@@ -459,175 +459,46 @@ bank_qr = get_secret("BANK_QR_IMAGE", "")
 
 # ================= CSS GIAO DIỆN TOÀN WEBSITE =================
 
+
 st.markdown("""
 <style>
-
-/* 1. CHỮ MẶC ĐỊNH TOÀN TRANG */
-html, body, [class*="st-"] {
-    font-size: 19px !important;
-}
-
-/* 2. TIÊU ĐỀ CÁC CẤP */
-h1 {
-    font-size: 42px !important;
-    font-weight: 900 !important;
-    line-height: 1.3 !important;
-}
-
-h2 {
-    font-size: 34px !important;
-    font-weight: 800 !important;
-    line-height: 1.3 !important;
-}
-
-h3 {
-    font-size: 27px !important;
-    font-weight: 750 !important;
-    line-height: 1.4 !important;
-}
-
-/* 3. NỘI DUNG VĂN BẢN */
-p, label, li {
-    font-size: 19px !important;
-    line-height: 1.6 !important;
-}
-
-/* 4. BANNER ĐẦU TRANG */
-.hero {
-    padding: 48px 24px;
-    border-radius: 24px;
-    background: linear-gradient(120deg, #174d2c, #3d8b50);
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    color: white !important;
+.brand-title {
     font-size: 64px !important;
     font-weight: 900 !important;
-    margin: 0 0 20px 0 !important;
+    color: #17632f !important;
+    text-align: center;
+    line-height: 1.3 !important;
+    margin-bottom: 15px !important;
 }
 
-.hero h2 {
-    color: #ffe08a !important;
-    font-size: 44px !important;
+.brand-subtitle {
+    font-size: 46px !important;
     font-weight: 800 !important;
-    margin: 0 0 18px 0 !important;
+    color: #d18b00 !important;
+    text-align: center;
+    margin-bottom: 18px !important;
 }
 
-.hero p {
-    color: white !important;
+.brand-description {
     font-size: 28px !important;
-    font-weight: 600 !important;
-    margin: 0 !important;
-}
-
-/* 5. MENU VÀ NÚT BẤM */
-.stButton button {
-    font-size: 20px !important;
     font-weight: 700 !important;
-    min-height: 55px !important;
-    border-radius: 12px !important;
+    color: #287342 !important;
+    text-align: center;
+    line-height: 1.5 !important;
 }
 
-/* 6. Ô NHẬP THÔNG TIN */
-.stTextInput input,
-.stNumberInput input,
-.stTextArea textarea {
-    font-size: 19px !important;
-    min-height: 48px !important;
-}
-
-/* 7. HỘP CHỌN */
-.stSelectbox,
-.stMultiSelect,
-.stRadio {
-    font-size: 19px !important;
-}
-
-/* 8. TÊN VÀ GIÁ SẢN PHẨM */
-.product-name {
-    font-size: 24px !important;
-    font-weight: 800 !important;
-}
-
-.price {
-    font-size: 27px !important;
-    font-weight: 900 !important;
-    color: #d62828 !important;
-}
-
-/* 9. THẺ SẢN PHẨM */
-[data-testid="stVerticalBlockBorderWrapper"] {
-    border-radius: 14px;
-}
-
-/* 10. BẢNG DỮ LIỆU */
-[data-testid="stDataFrame"],
-[data-testid="stTable"] {
-    font-size: 18px !important;
-}
-
-/* 11. THANH ĐIỀU HƯỚNG */
-[data-testid="stSidebar"] {
-    min-width: 280px;
-}
-
-[data-testid="stSidebar"] p,
-[data-testid="stSidebar"] label {
-    font-size: 19px !important;
-}
-
-/* 12. HIỂN THỊ TRÊN ĐIỆN THOẠI */
 @media (max-width: 600px) {
-
-    h1 {
-        font-size: 32px !important;
-    }
-
-    h2 {
-        font-size: 27px !important;
-    }
-
-    h3 {
-        font-size: 23px !important;
-    }
-
-    p, label, li {
-        font-size: 17px !important;
-    }
-
-    .stButton button {
-        font-size: 18px !important;
-        min-height: 50px !important;
-    }
-
-    .hero {
-        padding: 30px 15px;
-    }
-
-    .hero h1 {
-        font-size: 38px !important;
-    }
-
-    .hero h2 {
-        font-size: 27px !important;
-    }
-
-    .hero p {
-        font-size: 19px !important;
-    }
-
-    .product-name {
-        font-size: 20px !important;
-    }
-
-    .price {
-        font-size: 23px !important;
-    }
+    .brand-title {font-size: 38px !important;}
+    .brand-subtitle {font-size: 28px !important;}
+    .brand-description {font-size: 19px !important;}
 }
-
 </style>
+
+<div class="brand-title">🌿 Quê Mình Nghĩa Hành</div>
+<div class="brand-subtitle">Tinh hoa nông sản quê nhà</div>
+<div class="brand-description">
+    Kết nối nông sản địa phương – Lan tỏa giá trị quê hương
+</div>
 """, unsafe_allow_html=True)
 
 # ================= KẾT THÚC CSS =================
