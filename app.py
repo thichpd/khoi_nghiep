@@ -539,93 +539,108 @@ st.markdown("""
     <p>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</p>
 </div>
 """, unsafe_allow_html=True)
-
-# ================= CSS GIAO DIỆN TOÀN WEBSITE =================
-
+# ================= GIAO DIỆN TIÊU ĐỀ VÀ MENU =================
 st.markdown("""
 <style>
 
-/* BANNER ĐẦU TRANG */
+/* KHUNG TIÊU ĐỀ */
 .hero {
-    padding: 45px 20px;
-    border-radius: 24px;
-    background: linear-gradient(120deg, #174d2c, #3d8b50);
+    width: 100%;
     text-align: center;
-    margin-bottom: 25px;
+    padding: 55px 20px 50px 20px;
+    margin: 0 auto 30px auto;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9, #a5d6a7);
+    border: 2px solid #b5d8b7;
+    border-radius: 24px;
+    box-shadow: 0 6px 20px rgba(23,101,47,0.13);
 }
 
+/* TÊN WEBSITE */
 .hero h1 {
-    color: white !important;
-    font-size: 80px !important;
+    color: #17652f !important;
+    font-size: 64px !important;
     font-weight: 900 !important;
-    margin: 0 0 20px 0 !important;
+    text-align: center !important;
+    line-height: 1.25 !important;
+    margin: 0 0 22px 0 !important;
+    letter-spacing: 1px !important;
 }
 
+/* KHẨU HIỆU */
 .hero h2 {
-    color: #ffe08a !important;
-    font-size: 56px !important;
-    font-weight: 800 !important;
+    color: #d17b00 !important;
+    font-size: 43px !important;
+    font-weight: 900 !important;
+    text-align: center !important;
+    line-height: 1.3 !important;
     margin: 0 0 18px 0 !important;
 }
 
+/* MÔ TẢ */
 .hero p {
-    color: white !important;
-    font-size: 34px !important;
+    color: #285c38 !important;
+    font-size: 25px !important;
     font-weight: 700 !important;
+    text-align: center !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
 }
 
-/* CHỮ TO TOÀN WEBSITE */
-p, label, li {
-    font-size: 19px !important;
-    line-height: 1.6 !important;
+/* MENU */
+.stTabs [data-baseweb="tab-list"] {
+    justify-content: center !important;
+    gap: 18px !important;
+    flex-wrap: wrap !important;
 }
 
-h1 {font-size: 42px !important;}
-h2 {font-size: 34px !important;}
-h3 {font-size: 27px !important;}
-
-/* MENU 5 MỤC */
 .stTabs [data-baseweb="tab"] {
-    font-size: 24px !important;
+    font-size: 21px !important;
     font-weight: 800 !important;
-    padding: 15px 20px !important;
+    padding: 15px 22px !important;
 }
 
-/* NÚT BẤM */
-.stButton button {
-    font-size: 20px !important;
-    font-weight: 700 !important;
-    min-height: 55px !important;
-}
+/* MÀN HÌNH ĐIỆN THOẠI */
+@media (max-width: 768px) {
+    .hero {
+        padding: 30px 12px;
+        border-radius: 16px;
+    }
 
-/* GIÁ SẢN PHẨM */
-.price {
-    font-size: 27px !important;
-    font-weight: 900 !important;
-    color: #d62828 !important;
-}
+    .hero h1 {
+        font-size: 36px !important;
+    }
 
-/* ĐIỆN THOẠI */
-@media (max-width: 600px) {
-    .hero h1 {font-size: 38px !important;}
-    .hero h2 {font-size: 27px !important;}
-    .hero p {font-size: 19px !important;}
+    .hero h2 {
+        font-size: 25px !important;
+    }
+
+    .hero p {
+        font-size: 17px !important;
+    }
+
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 5px !important;
+    }
 
     .stTabs [data-baseweb="tab"] {
-        font-size: 15px !important;
-        padding: 8px 5px !important;
+        font-size: 14px !important;
+        padding: 9px 8px !important;
     }
 }
 
 </style>
 """, unsafe_allow_html=True)
 
+# ================= TIÊU ĐỀ WEBSITE =================
+
 st.markdown("""
 <div class="hero">
-    <h1>🌿 Quê Mình Nghĩa Hành</h1>
-    <h2>Tinh hoa nông sản quê nhà</h2>
+    <h1>🌿 QUÊ MÌNH NGHĨA HÀNH</h1>
+    <h2>TINH HOA NÔNG SẢN QUÊ NHÀ</h2>
     <p>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</p>
 </div>
+""", unsafe_allow_html=True)
+
 # ================= KẾT THÚC CSS GIAO DIỆN TOÀN WEBSITE =================
 
 
