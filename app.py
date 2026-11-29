@@ -630,20 +630,7 @@ st.markdown("""
 
 </style>
 """, unsafe_allow_html=True)
-
-# ================= TIÊU ĐỀ WEBSITE =================
-
-st.markdown("""
-<div class="hero">
-    <h1>🌿 QUÊ MÌNH NGHĨA HÀNH</h1>
-    <h2>TINH HOA NÔNG SẢN QUÊ NHÀ</h2>
-    <p>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</p>
-</div>
-""", unsafe_allow_html=True)
-
 # ================= KẾT THÚC CSS GIAO DIỆN TOÀN WEBSITE =================
-
-
 with st.sidebar:
     st.header("🌿 Quê Mình Nghĩa Hành")
     st.caption("Nền tảng quảng bá và kết nối tiêu thụ nông sản địa phương")
