@@ -42,26 +42,255 @@ def safe_write_json(path, data):
     temp.replace(path)
 
 SEED_PRODUCTS = [
-    {"id":"bt_day","name":"Bánh tráng dày quê","category":"Bánh tráng","unit":"xấp","price":16000,"market_price":18000,"image":"banh_trang_day.png","desc":"Bánh tráng dày, phù hợp cuốn hoặc nướng tùy cách chế biến.","stock":30,"active":True},
-    {"id":"bt_mong","name":"Bánh tráng mỏng","category":"Bánh tráng","unit":"xấp","price":13000,"market_price":15000,"image":"banh_trang_mong.jpg","desc":"Bánh tráng mỏng, tiện dùng trong các món cuốn.","stock":30,"active":True},
-    {"id":"buoi","name":"Bưởi da xanh","category":"Trái cây nhà vườn","unit":"kg","price":28000,"market_price":30000,"image":"buoi_da_xanh.png","desc":"Bưởi da xanh từ vườn quê Nghĩa Hành.","stock":20,"active":True},
-    {"id":"chom_chom","name":"Chôm chôm","category":"Trái cây nhà vườn","unit":"kg","price":23000,"market_price":25000,"image":"chom_chom.jpg","desc":"Chôm chôm tươi theo mùa.","stock":20,"active":True},
-    {"id":"chuoi_ngu","name":"Chuối ngự","category":"Trái cây nhà vườn","unit":"nải","price":20000,"market_price":22000,"image":"chuoi_ngu.jpg","desc":"Chuối ngự quê, thích hợp làm quà hoặc dùng trong gia đình.","stock":20,"active":True},
-    {"id":"hat_sen","name":"Hạt sen sấy khô","category":"Nông sản chế biến","unit":"gói","price":33000,"market_price":35000,"image":"hat_sen_kho.jpg","desc":"Hạt sen sấy khô, tiện bảo quản và sử dụng.","stock":20,"active":True},
-    {"id":"sau_rieng","name":"Sầu riêng Nghĩa Hành","category":"Trái cây nhà vườn","unit":"kg","price":0,"market_price":0,"image":"","desc":"Sản phẩm theo mùa; liên hệ nhóm để xác nhận loại, giá và nguồn cung.","stock":0,"active":False},
-    {"id":"combo_qua","name":"Giỏ quà đặc sản Nghĩa Hành","category":"Quà quê","unit":"giỏ","price":0,"market_price":0,"image":"","desc":"Kết hợp các sản phẩm địa phương theo nhu cầu và nguồn hàng thực tế.","stock":0,"active":False},
-    {"id":"chanh_huong","name":"Chanh hương","category":"Nông sản chế biến","unit":"kg","price":0,"market_price":0,"image":"","desc":"Cập nhật giá và tình trạng cung ứng trước khi nhận đơn.","stock":0,"active":False},
-    {"id":"chanh_tuoi","name":"Chanh tươi","category":"Trái cây nhà vườn","unit":"kg","price":0,"market_price":0,"image":"chanh_tuoi.jpg","desc":"Chanh tươi, dùng pha nước và nêm món ăn.","stock":30,"active":True},
-    {"id":"dau_den","name":"Đậu đen","category":"Đặc sản địa phương","unit":"kg","price":0,"market_price":0,"image":"dau-den.jpg","desc":"Đậu đen, phù hợp nấu chè, nấu nước hoặc nấu xôi.","stock":30,"active":True},
-    {"id":"dau_do","name":"Đậu đỏ","category":"Đặc sản địa phương","unit":"kg","price":0,"market_price":0,"image":"dau_do.jpg","desc":"Đậu đỏ, phù hợp nấu chè hoặc nấu xôi.","stock":30,"active":True},
-    {"id":"dau_phung_ep","name":"Dầu phụng ép nguyên chất","category":"Nông sản chế biến","unit":"lít","price":0,"market_price":0,"image":"dau_phung_ep_nguyen_chat.jpg","desc":"Dầu phụng ép nguyên chất, dùng để chiên, xào hoặc phi hành.","stock":30,"active":True},
-    {"id":"dau_phung","name":"Đậu phụng","category":"Đặc sản địa phương","unit":"kg","price":0,"market_price":0,"image":"dau_phung.jpg","desc":"Đậu phụng, phù hợp để rang, luộc hoặc nấu ăn.","stock":30,"active":True},
-    {"id":"dau_xanh","name":"Đậu xanh","category":"Đặc sản địa phương","unit":"kg","price":0,"market_price":0,"image":"dau_xanh.jpg","desc":"Đậu xanh, phù hợp nấu chè, nấu cháo hoặc nấu xôi.","stock":30,"active":True},
-    {"id":"ga_vuon","name":"Gà vườn","category":"Đặc sản địa phương","unit":"kg","price":0,"market_price":0,"image":"ga_vuon.jpg","desc":"Gà vườn, phù hợp luộc, hấp, nướng hoặc kho.","stock":30,"active":True},
-    {"id":"khoai_lang","name":"Khoai lang","category":"Đặc sản địa phương","unit":"kg","price":0,"market_price":0,"image":"khoai lang.jpg","desc":"Khoai lang, phù hợp luộc, hấp hoặc nướng.","stock":30,"active":True},
-    {"id":"mit","name":"Mít","category":"Trái cây nhà vườn","unit":"kg","price":0,"market_price":0,"image":"mit.jpg","desc":"Mít, dùng ăn tươi khi chín.","stock":30,"active":True},
-    {"id":"nam_rom","name":"Nấm rơm","category":"Đặc sản địa phương","unit":"kg","price":0,"market_price":0,"image":"nam_rom.jpg","desc":"Nấm rơm, dùng để xào, kho hoặc nấu canh.","stock":30,"active":True},
+    
+# DANH MỤC SẢN PHẨM QUÊ MÌNH NGHĨA HÀNH
+# price: Giá bán đề xuất (đồng)
+# market_price: Giá thị trường tham khảo (đồng)
+# Lưu ý: Giá tham khảo dự kiến, cần khảo sát và cập nhật tại địa phương.
+
+SEED_PRODUCTS = [
+    {
+        "id": "bt_day",
+        "name": "Bánh tráng dày quê",
+        "category": "Bánh tráng",
+        "unit": "xấp",
+        "price": 16000,
+        "market_price": 18000,
+        "image": "banh_trang_day.png",
+        "desc": "Bánh tráng dày truyền thống Nghĩa Hành, phù hợp cuốn hoặc nướng.",
+        "stock": 30,
+        "active": True
+    },
+    {
+        "id": "bt_mong",
+        "name": "Bánh tráng mỏng",
+        "category": "Bánh tráng",
+        "unit": "xấp",
+        "price": 13000,
+        "market_price": 15000,
+        "image": "banh_trang_mong.jpg",
+        "desc": "Bánh tráng mỏng truyền thống, thích hợp cuốn ram và các món ăn quê.",
+        "stock": 30,
+        "active": True
+    },
+    {
+        "id": "buoi",
+        "name": "Bưởi da xanh",
+        "category": "Trái cây nhà vườn",
+        "unit": "kg",
+        "price": 40000,
+        "market_price": 45000,
+        "image": "buoi_da_xanh.png",
+        "desc": "Bưởi da xanh từ nhà vườn Nghĩa Hành, vị ngọt thanh.",
+        "stock": 20,
+        "active": True
+    },
+    {
+        "id": "chom_chom",
+        "name": "Chôm chôm",
+        "category": "Trái cây nhà vườn",
+        "unit": "kg",
+        "price": 30000,
+        "market_price": 35000,
+        "image": "chom_chom.jpg",
+        "desc": "Chôm chôm tươi ngon, thu hoạch theo mùa.",
+        "stock": 20,
+        "active": True
+    },
+    {
+        "id": "chuoi_ngu",
+        "name": "Chuối ngự",
+        "category": "Trái cây nhà vườn",
+        "unit": "nải",
+        "price": 25000,
+        "market_price": 30000,
+        "image": "chuoi_ngu.jpg",
+        "desc": "Chuối ngự quê Nghĩa Hành, thơm ngon, thích hợp làm quà.",
+        "stock": 20,
+        "active": True
+    },
+    {
+        "id": "hat_sen",
+        "name": "Hạt sen sấy khô",
+        "category": "Nông sản chế biến",
+        "unit": "gói",
+        "price": 40000,
+        "market_price": 45000,
+        "image": "hat_sen_kho.jpg",
+        "desc": "Hạt sen sấy khô, tiện lợi, dễ bảo quản và sử dụng.",
+        "stock": 20,
+        "active": True
+    },
+    {
+        "id": "sau_rieng",
+        "name": "Sầu riêng Nghĩa Hành",
+        "category": "Trái cây nhà vườn",
+        "unit": "kg",
+        "price": 0,
+        "market_price": 0,
+        "image": "",
+        "desc": "Sản phẩm theo mùa, liên hệ để xác nhận giá và nguồn cung.",
+        "stock": 0,
+        "active": False
+    },
+    {
+        "id": "combo_qua",
+        "name": "Giỏ quà đặc sản Nghĩa Hành",
+        "category": "Quà quê",
+        "unit": "giỏ",
+        "price": 0,
+        "market_price": 0,
+        "image": "",
+        "desc": "Giỏ quà kết hợp các đặc sản địa phương theo nhu cầu khách hàng.",
+        "stock": 0,
+        "active": False
+    },
+    {
+        "id": "chanh_huong",
+        "name": "Chanh hương",
+        "category": "Nông sản chế biến",
+        "unit": "kg",
+        "price": 0,
+        "market_price": 0,
+        "image": "",
+        "desc": "Đặc sản địa phương, cập nhật giá và nguồn cung sau khảo sát.",
+        "stock": 0,
+        "active": False
+    },
+    {
+        "id": "chanh_tuoi",
+        "name": "Chanh tươi",
+        "category": "Trái cây nhà vườn",
+        "unit": "kg",
+        "price": 18000,
+        "market_price": 20000,
+        "image": "chanh_tuoi.jpg",
+        "desc": "Chanh tươi, dùng pha nước giải khát và chế biến món ăn.",
+        "stock": 30,
+        "active": True
+    },
+    {
+        "id": "dau_den",
+        "name": "Đậu đen",
+        "category": "Đặc sản địa phương",
+        "unit": "kg",
+        "price": 38000,
+        "market_price": 42000,
+        "image": "dau-den.jpg",
+        "desc": "Đậu đen quê, hạt chắc, thích hợp nấu chè và nấu nước.",
+        "stock": 30,
+        "active": True
+    },
+    {
+        "id": "dau_do",
+        "name": "Đậu đỏ",
+        "category": "Đặc sản địa phương",
+        "unit": "kg",
+        "price": 42000,
+        "market_price": 46000,
+        "image": "dau_do.jpg",
+        "desc": "Đậu đỏ chọn lọc, thích hợp nấu chè và chế biến thực phẩm.",
+        "stock": 30,
+        "active": True
+    },
+    {
+        "id": "dau_phung_ep",
+        "name": "Dầu phụng ép nguyên chất",
+        "category": "Nông sản chế biến",
+        "unit": "lít",
+        "price": 110000,
+        "market_price": 120000,
+        "image": "dau_phung_ep_nguyen_chat.jpg",
+        "desc": "Dầu phụng ép nguyên chất từ đậu phụng, dùng trong chế biến món ăn.",
+        "stock": 30,
+        "active": True
+    },
+    {
+        "id": "dau_phung",
+        "name": "Đậu phụng",
+        "category": "Đặc sản địa phương",
+        "unit": "kg",
+        "price": 38000,
+        "market_price": 42000,
+        "image": "dau_phung_.jpg",
+        "desc": "Đậu phụng quê, phù hợp rang, luộc hoặc chế biến món ăn.",
+        "stock": 30,
+        "active": True
+    },
+    {
+        "id": "dau_xanh",
+        "name": "Đậu xanh",
+        "category": "Đặc sản địa phương",
+        "unit": "kg",
+        "price": 38000,
+        "market_price": 42000,
+        "image": "dau_xanh.jpg",
+        "desc": "Đậu xanh quê, thích hợp nấu chè, cháo và xôi.",
+        "stock": 30,
+        "active": True
+    },
+    {
+        "id": "ga_vuon",
+        "name": "Gà vườn",
+        "category": "Đặc sản địa phương",
+        "unit": "kg",
+        "price": 135000,
+        "market_price": 140000,
+        "image": "ga_vuon.jpg",
+        "desc": "Gà vườn nuôi thả, thịt chắc, thích hợp luộc, hấp và nướng.",
+        "stock": 30,
+        "active": True
+    },
+    {
+        "id": "hat_sen_kho",
+        "name": "Hạt sen khô",
+        "category": "Nông sản chế biến",
+        "unit": "kg",
+        "price": 145000,
+        "market_price": 160000,
+        "image": "hat_sen_kho.jpg",
+        "desc": "Hạt sen khô, phù hợp nấu chè, hầm và chế biến thực phẩm.",
+        "stock": 20,
+        "active": True
+    },
+    {
+        "id": "khoai_lang",
+        "name": "Khoai lang",
+        "category": "Đặc sản địa phương",
+        "unit": "kg",
+        "price": 20000,
+        "market_price": 25000,
+        "image": "khoai lang.jpg",
+        "desc": "Khoai lang quê, thích hợp luộc, hấp hoặc nướng.",
+        "stock": 30,
+        "active": True
+    },
+    {
+        "id": "mit",
+        "name": "Mít",
+        "category": "Trái cây nhà vườn",
+        "unit": "kg",
+        "price": 22000,
+        "market_price": 25000,
+        "image": "mit.jpg",
+        "desc": "Mít vườn quê, thơm ngọt, thu hoạch theo mùa.",
+        "stock": 30,
+        "active": True
+    },
+    {
+        "id": "nam_rom",
+        "name": "Nấm rơm",
+        "category": "Đặc sản địa phương",
+        "unit": "kg",
+        "price": 70000,
+        "market_price": 80000,
+        "image": "nam_rom.jpg",
+        "desc": "Nấm rơm tươi, thích hợp xào, kho và nấu canh.",
+        "stock": 20,
+        "active": True
+    }
 ]
+
 def supabase_client():
     url = get_secret("SUPABASE_URL", "")
     key = get_secret("SUPABASE_KEY", "")
