@@ -42,7 +42,6 @@ def safe_write_json(path, data):
     temp.replace(path)
 
 SEED_PRODUCTS = [
-   SEED_PRODUCTS = [
     {"id":"bt_day","name":"Bánh tráng dày quê","category":"Bánh tráng","unit":"xấp","price":16000,"market_price":18000,"image":"banh_trang_day.png","desc":"Bánh tráng dày, phù hợp cuốn hoặc nướng tùy cách chế biến.","stock":30,"active":True},
     {"id":"bt_mong","name":"Bánh tráng mỏng","category":"Bánh tráng","unit":"xấp","price":13000,"market_price":15000,"image":"banh_trang_mong.jpg","desc":"Bánh tráng mỏng, tiện dùng trong các món cuốn.","stock":30,"active":True},
     {"id":"buoi","name":"Bưởi da xanh","category":"Trái cây nhà vườn","unit":"kg","price":28000,"market_price":30000,"image":"buoi_da_xanh.png","desc":"Bưởi da xanh từ vườn quê Nghĩa Hành.","stock":20,"active":True},
@@ -63,8 +62,6 @@ SEED_PRODUCTS = [
     {"id":"mit","name":"Mít","category":"Trái cây nhà vườn","unit":"kg","price":0,"market_price":0,"image":"mit.jpg","desc":"Mít, dùng ăn tươi khi chín.","stock":30,"active":True},
     {"id":"nam_rom","name":"Nấm rơm","category":"Đặc sản địa phương","unit":"kg","price":0,"market_price":0,"image":"nam_rom.jpg","desc":"Nấm rơm, dùng để xào, kho hoặc nấu canh.","stock":30,"active":True},
 ]
-]
-
 def supabase_client():
     url = get_secret("SUPABASE_URL", "")
     key = get_secret("SUPABASE_KEY", "")
