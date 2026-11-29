@@ -617,7 +617,7 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "ℹ️ Giới thiệu",
     "🔒 Admin"
 ])
-
+{
     color: #17652f !important;
     font-size: 64px !important;
     font-weight: 900 !important;
