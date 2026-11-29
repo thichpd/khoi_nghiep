@@ -11,7 +11,7 @@ import streamlit as st
 # ==============================
 
 BANK_NAME = "VietinBank"
-BANK_QR_IMAGE = "assets/vietinbank_qr.png"
+BANK_QR_IMAGE = "assets/vietinbank_qr.jpg"
 BASE_DIR = Path(__file__).parent
 ASSET_DIR = BASE_DIR / "assets"
 UPLOAD_DIR = ASSET_DIR / "admin_uploads"
