@@ -456,41 +456,73 @@ bank_owner = get_secret("BANK_OWNER", "")
 bank_qr = get_secret("BANK_QR_IMAGE", "")
 
 
+
+# ================= CSS GIAO DIỆN TOÀN WEBSITE =================
+
 st.markdown("""
 <style>
 
-/* ===== TĂNG KÍCH THƯỚC TOÀN WEBSITE ===== */
-
-/* Chữ mặc định */
+/* 1. CHỮ MẶC ĐỊNH TOÀN TRANG */
 html, body, [class*="st-"] {
     font-size: 19px !important;
 }
 
-/* Tiêu đề chính */
+/* 2. TIÊU ĐỀ CÁC CẤP */
 h1 {
     font-size: 42px !important;
     font-weight: 900 !important;
+    line-height: 1.3 !important;
 }
 
-/* Tiêu đề cấp 2 */
 h2 {
     font-size: 34px !important;
     font-weight: 800 !important;
+    line-height: 1.3 !important;
 }
 
-/* Tiêu đề cấp 3 */
 h3 {
     font-size: 27px !important;
     font-weight: 750 !important;
+    line-height: 1.4 !important;
 }
 
-/* Nội dung văn bản */
+/* 3. NỘI DUNG VĂN BẢN */
 p, label, li {
     font-size: 19px !important;
     line-height: 1.6 !important;
 }
 
-/* Nút bấm */
+/* 4. BANNER ĐẦU TRANG */
+.hero {
+    padding: 48px 24px;
+    border-radius: 24px;
+    background: linear-gradient(120deg, #174d2c, #3d8b50);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: white !important;
+    font-size: 64px !important;
+    font-weight: 900 !important;
+    margin: 0 0 20px 0 !important;
+}
+
+.hero h2 {
+    color: #ffe08a !important;
+    font-size: 44px !important;
+    font-weight: 800 !important;
+    margin: 0 0 18px 0 !important;
+}
+
+.hero p {
+    color: white !important;
+    font-size: 28px !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+/* 5. MENU VÀ NÚT BẤM */
 .stButton button {
     font-size: 20px !important;
     font-weight: 700 !important;
@@ -498,7 +530,7 @@ p, label, li {
     border-radius: 12px !important;
 }
 
-/* Ô nhập liệu */
+/* 6. Ô NHẬP THÔNG TIN */
 .stTextInput input,
 .stNumberInput input,
 .stTextArea textarea {
@@ -506,47 +538,60 @@ p, label, li {
     min-height: 48px !important;
 }
 
-/* Hộp chọn */
-.stSelectbox div,
-.stMultiSelect div {
-    font-size: 18px !important;
+/* 7. HỘP CHỌN */
+.stSelectbox,
+.stMultiSelect,
+.stRadio {
+    font-size: 19px !important;
 }
 
-/* Giá sản phẩm và nội dung nổi bật */
-.price {
-    font-size: 26px !important;
-    font-weight: 900 !important;
-}
-
-/* Tên sản phẩm */
+/* 8. TÊN VÀ GIÁ SẢN PHẨM */
 .product-name {
-    font-size: 23px !important;
+    font-size: 24px !important;
     font-weight: 800 !important;
 }
 
-/* Banner đầu trang */
-.hero h1 {
-    font-size: 64px !important;
+.price {
+    font-size: 27px !important;
+    font-weight: 900 !important;
+    color: #d62828 !important;
 }
 
-.hero h2 {
-    font-size: 44px !important;
+/* 9. THẺ SẢN PHẨM */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 14px;
 }
 
-.hero p {
-    font-size: 28px !important;
-}
-
-/* Bảng dữ liệu */
-.stDataFrame, .stTable {
+/* 10. BẢNG DỮ LIỆU */
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
     font-size: 18px !important;
 }
 
-/* Điện thoại */
+/* 11. THANH ĐIỀU HƯỚNG */
+[data-testid="stSidebar"] {
+    min-width: 280px;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    font-size: 19px !important;
+}
+
+/* 12. HIỂN THỊ TRÊN ĐIỆN THOẠI */
 @media (max-width: 600px) {
-    h1 { font-size: 32px !important; }
-    h2 { font-size: 27px !important; }
-    h3 { font-size: 23px !important; }
+
+    h1 {
+        font-size: 32px !important;
+    }
+
+    h2 {
+        font-size: 27px !important;
+    }
+
+    h3 {
+        font-size: 23px !important;
+    }
 
     p, label, li {
         font-size: 17px !important;
@@ -554,16 +599,38 @@ p, label, li {
 
     .stButton button {
         font-size: 18px !important;
+        min-height: 50px !important;
     }
 
-    .hero h1 { font-size: 38px !important; }
-    .hero h2 { font-size: 27px !important; }
-    .hero p { font-size: 19px !important; }
+    .hero {
+        padding: 30px 15px;
+    }
+
+    .hero h1 {
+        font-size: 38px !important;
+    }
+
+    .hero h2 {
+        font-size: 27px !important;
+    }
+
+    .hero p {
+        font-size: 19px !important;
+    }
+
+    .product-name {
+        font-size: 20px !important;
+    }
+
+    .price {
+        font-size: 23px !important;
+    }
 }
 
 </style>
 """, unsafe_allow_html=True)
 
+# ================= KẾT THÚC CSS =================
 
 st.markdown("""
 <div class="hero">
