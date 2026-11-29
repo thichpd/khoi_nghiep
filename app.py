@@ -6,7 +6,12 @@ from datetime import datetime
 from pathlib import Path
 
 import streamlit as st
+# ==============================
+# CẤU HÌNH NGÂN HÀNG
+# ==============================
 
+BANK_NAME = "VietinBank"
+BANK_QR_IMAGE = "assets/vietinbank_qr.png"
 BASE_DIR = Path(__file__).parent
 ASSET_DIR = BASE_DIR / "assets"
 UPLOAD_DIR = ASSET_DIR / "admin_uploads"
