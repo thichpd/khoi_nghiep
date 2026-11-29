@@ -617,17 +617,28 @@ st.markdown("""
 }
 
 /* MENU */
+
 .stTabs [data-baseweb="tab-list"] {
-    justify-content: center !important;
-    gap: 18px !important;
-    flex-wrap: wrap !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+    width: 100% !important;
 }
 
 .stTabs [data-baseweb="tab"] {
-    font-size: 21px !important;
-    font-weight: 800 !important;
-    padding: 15px 22px !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 230px !important;
+    padding: 30px 3px !important;
+    font-size: 200px !important;
+    font-weight: 900 !important;
 }
+
+.stTabs [data-baseweb="tab"] p {
+    font-size: 200px !important;
+    font-weight: 900 !important;
+}
+
 
 /* MÀN HÌNH ĐIỆN THOẠI */
 @media (max-width: 768px) {
