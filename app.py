@@ -1,0 +1,491 @@
+import os
+import json
+import uuid
+import urllib.parse
+from datetime import datetime
+from pathlib import Path
+
+import streamlit as st
+
+BASE_DIR = Path(__file__).parent
+ASSET_DIR = BASE_DIR / "assets"
+UPLOAD_DIR = ASSET_DIR / "admin_uploads"
+DATA_DIR = BASE_DIR / "data"
+PRODUCTS_FILE = DATA_DIR / "products.json"
+ORDERS_FILE = DATA_DIR / "orders.json"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+st.set_page_config(page_title="Quê Mình Nghĩa Hành | Nông sản quê", page_icon="🌿", layout="wide")
+
+def get_secret(key, default=""):
+    try:
+        return st.secrets.get(key, default)
+    except Exception:
+        return os.getenv(key, default)
+
+def money(value):
+    return f"{int(value):,}đ".replace(",", ".")
+
+def safe_read_json(path, default):
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
+        return default
+
+def safe_write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix(path.suffix + ".tmp")
+    with open(temp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    temp.replace(path)
+
+SEED_PRODUCTS = [
+    {"id":"bt_day","name":"Bánh tráng dày quê","category":"Bánh tráng","unit":"xấp","price":16000,"market_price":18000,"image":"banh_trang_day.png","desc":"Bánh tráng dày, phù hợp cuốn hoặc nướng tùy cách chế biến.","stock":30,"active":True},
+    {"id":"bt_mong","name":"Bánh tráng mỏng","category":"Bánh tráng","unit":"xấp","price":13000,"market_price":15000,"image":"banh_trang_mong.png","desc":"Bánh tráng mỏng, tiện dùng trong các món cuốn.","stock":30,"active":True},
+    {"id":"buoi","name":"Bưởi da xanh","category":"Trái cây nhà vườn","unit":"kg","price":28000,"market_price":30000,"image":"buoi_da_xanh.png","desc":"Bưởi da xanh từ vườn quê Nghĩa Hành.","stock":20,"active":True},
+    {"id":"chom_chom","name":"Chôm chôm","category":"Trái cây nhà vườn","unit":"kg","price":23000,"market_price":25000,"image":"chom_chom.jpg","desc":"Chôm chôm tươi theo mùa.","stock":20,"active":True},
+    {"id":"chuoi_ngu","name":"Chuối ngự","category":"Trái cây nhà vườn","unit":"nải","price":20000,"market_price":22000,"image":"chuoi_ngu.jpg","desc":"Chuối ngự quê, thích hợp làm quà hoặc dùng trong gia đình.","stock":20,"active":True},
+    {"id":"hat_sen","name":"Hạt sen sấy khô","category":"Nông sản chế biến","unit":"gói","price":33000,"market_price":35000,"image":"hat_sen_kho.jpg","desc":"Hạt sen sấy khô, tiện bảo quản và sử dụng.","stock":20,"active":True},
+    {"id":"sau_rieng","name":"Sầu riêng Nghĩa Hành","category":"Trái cây nhà vườn","unit":"kg","price":0,"market_price":0,"image":"","desc":"Sản phẩm theo mùa; liên hệ nhóm để xác nhận loại, giá và nguồn cung.","stock":0,"active":False},
+    {"id":"combo_qua","name":"Giỏ quà đặc sản Nghĩa Hành","category":"Quà quê","unit":"giỏ","price":0,"market_price":0,"image":"","desc":"Kết hợp các sản phẩm địa phương theo nhu cầu và nguồn hàng thực tế.","stock":0,"active":False},
+    {"id":"chanh_huong","name":"Chanh hương","category":"Nông sản chế biến","unit":"kg","price":0,"market_price":0,"image":"","desc":"Cập nhật giá và tình trạng cung ứng trước khi nhận đơn.","stock":0,"active":False},
+]
+
+def supabase_client():
+    url = get_secret("SUPABASE_URL", "")
+    key = get_secret("SUPABASE_KEY", "")
+    if not url or not key:
+        return None
+    try:
+        from supabase import create_client
+        return create_client(url, key)
+    except Exception:
+        return None
+
+def load_products():
+    sb = supabase_client()
+    if sb:
+        try:
+            result = sb.table("products").select("*").order("name").execute()
+            rows = result.data or []
+            if rows:
+                return [normalize_product(row) for row in rows]
+            # Seed only the first time the products table is empty.
+            sb.table("products").insert(SEED_PRODUCTS).execute()
+            return SEED_PRODUCTS.copy()
+        except Exception:
+            st.warning("Chưa đọc được bảng products trên Supabase. Tạm dùng dữ liệu cục bộ.")
+    rows = safe_read_json(PRODUCTS_FILE, None)
+    if rows is None:
+        rows = SEED_PRODUCTS.copy()
+        safe_write_json(PRODUCTS_FILE, rows)
+    return [normalize_product(row) for row in rows]
+
+def normalize_product(p):
+    p = dict(p)
+    p.setdefault("category", "Đặc sản địa phương")
+    p.setdefault("unit", "sản phẩm")
+    p.setdefault("price", 0)
+    p.setdefault("market_price", p.get("price", 0))
+    p.setdefault("image", "")
+    p.setdefault("desc", "")
+    p.setdefault("stock", 0)
+    p.setdefault("active", True)
+    return p
+
+def save_product(product):
+    product = normalize_product(product)
+    sb = supabase_client()
+    if sb:
+        try:
+            sb.table("products").upsert(product).execute()
+            return True, "Supabase"
+        except Exception as e:
+            return False, f"Supabase chưa lưu được: {e}"
+    rows = safe_read_json(PRODUCTS_FILE, SEED_PRODUCTS.copy())
+    rows = [r for r in rows if r.get("id") != product["id"]]
+    rows.append(product)
+    safe_write_json(PRODUCTS_FILE, rows)
+    return True, "tệp dữ liệu cục bộ"
+
+def delete_product(product_id):
+    sb = supabase_client()
+    if sb:
+        try:
+            sb.table("products").delete().eq("id", product_id).execute()
+            return True, "Supabase"
+        except Exception as e:
+            return False, str(e)
+    rows = safe_read_json(PRODUCTS_FILE, SEED_PRODUCTS.copy())
+    safe_write_json(PRODUCTS_FILE, [r for r in rows if r.get("id") != product_id])
+    return True, "tệp dữ liệu cục bộ"
+
+def save_order(order):
+    sb = supabase_client()
+    if sb:
+        try:
+            sb.table("orders").insert(order).execute()
+            return True
+        except Exception:
+            pass
+    orders = safe_read_json(ORDERS_FILE, [])
+    orders.insert(0, order)
+    safe_write_json(ORDERS_FILE, orders)
+    return False
+
+def load_orders():
+    sb = supabase_client()
+    if sb:
+        try:
+            return sb.table("orders").select("*").order("created_at", desc=True).execute().data or []
+        except Exception:
+            pass
+    return safe_read_json(ORDERS_FILE, [])
+
+def update_order_status(order_id, status):
+    sb = supabase_client()
+    if sb:
+        try:
+            sb.table("orders").update({"status": status}).eq("id", order_id).execute()
+            return
+        except Exception:
+            pass
+    orders = safe_read_json(ORDERS_FILE, [])
+    for order in orders:
+        if order.get("id") == order_id:
+            order["status"] = status
+    safe_write_json(ORDERS_FILE, orders)
+
+def sale_price(p):
+    return max(0, int(p.get("price", 0)))
+
+def image_path(p):
+    value = p.get("image", "")
+    if not value:
+        return None
+    if isinstance(value, str) and value.startswith(("http://", "https://")):
+        return value
+    path = Path(value)
+    if path.is_absolute() and path.exists():
+        return path
+    candidate = ASSET_DIR / value
+    if candidate.exists():
+        return candidate
+    candidate = BASE_DIR / value
+    return candidate if candidate.exists() else None
+
+def upload_product_image(uploaded, product_id):
+    if uploaded is None:
+        return ""
+    sb = supabase_client()
+    ext = Path(uploaded.name).suffix.lower() or ".jpg"
+    safe_name = f"{product_id}_{uuid.uuid4().hex[:8]}{ext}"
+    if sb:
+        try:
+            sb.storage.from_("product-images").upload(
+                safe_name, uploaded.getvalue(),
+                file_options={"content-type": uploaded.type, "upsert": "true"}
+            )
+            return sb.storage.from_("product-images").get_public_url(safe_name)
+        except Exception:
+            st.warning("Tải ảnh lên Storage chưa thành công; ảnh sẽ lưu cục bộ.")
+    dest = UPLOAD_DIR / safe_name
+    dest.write_bytes(uploaded.getvalue())
+    return str(dest.relative_to(ASSET_DIR)).replace("\\", "/")
+
+if "cart" not in st.session_state:
+    st.session_state.cart = {}
+if "ai_messages" not in st.session_state:
+    st.session_state.ai_messages = []
+if "admin_authenticated" not in st.session_state:
+    st.session_state.admin_authenticated = False
+
+products = load_products()
+product_by_id = {p["id"]: p for p in products}
+
+# Store settings from secrets/environment; do not store credentials in source code.
+store_name = get_secret("STORE_NAME", "Quê Mình Nghĩa Hành")
+seller_phone = get_secret("SELLER_PHONE", "")
+bank_name = get_secret("BANK_NAME", "")
+bank_account = get_secret("BANK_ACCOUNT", "")
+bank_owner = get_secret("BANK_OWNER", "")
+bank_qr = get_secret("BANK_QR_IMAGE", "")
+
+st.markdown("""
+<style>
+.stApp{background:#f7faf5}
+.hero{padding:26px 30px;border-radius:22px;color:#fff;background:linear-gradient(120deg,#174d2c,#3d8b50);margin-bottom:18px}
+.hero h1{color:white;margin:0;font-size:2.1rem}.hero p{color:#e9f5e9;margin:8px 0 0}
+.price{font-size:1.2rem;font-weight:700;color:#1b7138}.muted{color:#778078;font-size:.9rem}
+</style>
+""", unsafe_allow_html=True)
+st.markdown(f"""
+<div class="hero">
+<h1>🌿 {store_name}</h1>
+<p>Nông sản quê • Sản phẩm địa phương • Kết nối người bán và khách hàng</p>
+<p><b>Đặc sản Nghĩa Hành – Quảng Ngãi</b></p>
+</div>
+""", unsafe_allow_html=True)
+
+with st.sidebar:
+    st.header("🌿 Quê Mình Nghĩa Hành")
+    st.caption("Nền tảng quảng bá và kết nối tiêu thụ nông sản địa phương")
+    st.write(f"☎️ {seller_phone or 'Liên hệ người bán để xác nhận'}")
+    st.divider()
+    st.caption("Giá, mùa vụ và tình trạng hàng cần được nhóm cập nhật theo khảo sát thực tế.")
+
+tab_shop, tab_order, tab_ai, tab_about, tab_admin = st.tabs(
+    ["🛍️ Sản phẩm", "🧺 Giỏ hàng & đặt mua", "🤖 Trợ lý AI", "ℹ️ Giới thiệu", "🔐 Admin"]
+)
+
+with tab_shop:
+    st.subheader("Sản phẩm quê mình")
+    categories = ["Tất cả"] + sorted({p.get("category", "Đặc sản địa phương") for p in products})
+    selected_category = st.selectbox("Lọc theo danh mục", categories)
+    search = st.text_input("🔎 Tìm sản phẩm", placeholder="Nhập tên sản phẩm...")
+    visible = [p for p in products if p.get("active", True) and int(p.get("stock", 0)) > 0]
+    if selected_category != "Tất cả":
+        visible = [p for p in visible if p.get("category") == selected_category]
+    if search.strip():
+        visible = [p for p in visible if search.lower() in p.get("name", "").lower()]
+    if not visible:
+        st.info("Chưa có sản phẩm phù hợp hoặc sản phẩm đang tạm hết hàng.")
+    cols = st.columns(3)
+    for i, p in enumerate(visible):
+        with cols[i % 3]:
+            img = image_path(p)
+            if img:
+                st.image(str(img), use_container_width=True)
+            else:
+                st.markdown("<div style='font-size:3rem;text-align:center'>🌾</div>", unsafe_allow_html=True)
+            st.markdown(f"**{p['name']}**")
+            st.markdown(f"<span class='price'>{money(sale_price(p))} / {p['unit']}</span>", unsafe_allow_html=True)
+            st.write(p.get("desc", ""))
+            st.caption(f"Danh mục: {p.get('category')} • Còn: {p.get('stock', 0)}")
+            qty = st.number_input("Số lượng", min_value=1, max_value=max(1, min(99, int(p.get("stock", 1)))), value=1, key=f"qty_{p['id']}")
+            if st.button("➕ Thêm vào giỏ", key=f"add_{p['id']}", use_container_width=True):
+                st.session_state.cart[p["id"]] = min(int(p.get("stock", 0)), st.session_state.cart.get(p["id"], 0) + int(qty))
+                st.toast(f"Đã thêm {p['name']} vào giỏ hàng")
+
+with tab_order:
+    st.subheader("Giỏ hàng")
+    available_cart = {pid: qty for pid, qty in st.session_state.cart.items() if pid in product_by_id and product_by_id[pid].get("active", True)}
+    if not available_cart:
+        st.info("Giỏ hàng đang trống. Hãy chọn sản phẩm ở tab Sản phẩm.")
+    else:
+        total = 0
+        for pid in list(available_cart):
+            p = product_by_id[pid]
+            qty = st.session_state.cart[pid]
+            row = st.columns([3, 1, 1, 1])
+            row[0].write(p["name"])
+            new_qty = row[1].number_input("SL", min_value=0, max_value=max(1, int(p.get("stock", 99))), value=min(qty, max(1, int(p.get("stock", 99)))), key=f"cart_{pid}")
+            row[2].write(money(sale_price(p) * new_qty))
+            if row[3].button("Xóa", key=f"del_{pid}"):
+                st.session_state.cart.pop(pid, None)
+                st.rerun()
+            if new_qty == 0:
+                st.session_state.cart.pop(pid, None)
+            else:
+                st.session_state.cart[pid] = int(new_qty)
+            total += sale_price(p) * int(new_qty)
+        st.markdown(f"### Tổng tiền dự kiến: <span class='price'>{money(total)}</span>", unsafe_allow_html=True)
+        with st.form("order_form"):
+            customer = st.text_input("Họ và tên khách hàng *")
+            phone = st.text_input("Số điện thoại *")
+            address = st.text_input("Địa chỉ nhận hàng")
+            note = st.text_area("Ghi chú")
+            payment = st.radio("Thanh toán", ["Chuyển khoản ngân hàng", "Thanh toán khi nhận hàng"], horizontal=True)
+            submit = st.form_submit_button("📨 Tạo đơn hàng", type="primary")
+        if submit:
+            if not customer.strip() or not phone.strip():
+                st.error("Vui lòng nhập họ tên và số điện thoại.")
+            else:
+                items = []
+                lines = [f"ĐƠN ĐẶT HÀNG - {store_name}", f"Thời gian: {datetime.now().strftime('%d/%m/%Y %H:%M')}",
+                         f"Khách hàng: {customer}", f"Điện thoại: {phone}", f"Địa chỉ: {address or 'Chưa cung cấp'}", "Sản phẩm:"]
+                order_total = 0
+                for pid, qty in st.session_state.cart.items():
+                    p = product_by_id.get(pid)
+                    if not p or not p.get("active", True):
+                        continue
+                    subtotal = sale_price(p) * int(qty)
+                    order_total += subtotal
+                    items.append({"product_id": pid, "name": p["name"], "quantity": int(qty), "unit": p["unit"], "price": sale_price(p), "subtotal": subtotal})
+                    lines.append(f"- {p['name']} x {qty} {p['unit']}: {money(subtotal)}")
+                lines += [f"Tổng tiền: {money(order_total)}", f"Thanh toán: {payment}", f"Ghi chú: {note or 'Không'}"]
+                order_text = "\n".join(lines)
+                order_id = "DH-" + datetime.now().strftime("%y%m%d") + "-" + uuid.uuid4().hex[:6].upper()
+                order = {"id": order_id, "created_at": datetime.now().isoformat(timespec="seconds"), "customer": customer.strip(),
+                         "phone": phone.strip(), "address": address.strip(), "note": note.strip(), "payment": payment,
+                         "items": items, "total": order_total, "status": "Mới", "order_text": order_text}
+                durable = save_order(order)
+                st.session_state.last_order_text = order_text
+                st.success(f"Đã tạo đơn {order_id}. Người bán cần xác nhận đơn và tồn kho.")
+                st.text_area("Nội dung đơn hàng", order_text, height=200)
+                digits = "".join(ch for ch in seller_phone if ch.isdigit())
+                if digits:
+                    st.link_button("Gửi đơn qua WhatsApp", "https://wa.me/" + digits + "?text=" + urllib.parse.quote(order_text), type="primary")
+                else:
+                    st.link_button("Mở SMS", "sms:?body=" + urllib.parse.quote(order_text))
+                if payment == "Chuyển khoản ngân hàng":
+                    st.markdown("#### Thông tin chuyển khoản")
+                    if bank_name and bank_account:
+                        st.write(f"Ngân hàng: **{bank_name}**")
+                        st.write(f"Số tài khoản: **{bank_account}**")
+                        st.write(f"Chủ tài khoản: **{bank_owner or 'Chưa nhập'}**")
+                        st.write(f"Nội dung: **{customer} {phone}**")
+                        if bank_qr:
+                            st.image(bank_qr, caption="QR chuyển khoản", width=220)
+                    else:
+                        st.info("Người bán chưa cấu hình thông tin ngân hàng.")
+                st.caption("Đơn được lưu vào danh sách Admin nếu đã cấu hình Supabase; bản cục bộ chỉ dùng thử.")
+
+with tab_ai:
+    st.subheader("Trợ lý AI bán hàng")
+    for msg in st.session_state.ai_messages:
+        with st.chat_message(msg["role"]):
+            st.write(msg["content"])
+    prompt = st.chat_input("Ví dụ: Tôi muốn mua bánh tráng để cuốn...")
+    if prompt:
+        st.session_state.ai_messages.append({"role": "user", "content": prompt})
+        api_key = get_secret("GEMINI_API_KEY", "")
+        answer = ""
+        if api_key:
+            try:
+                from google import genai
+                client = genai.Client(api_key=api_key)
+                catalog = "\n".join([f"{p['name']}: {money(sale_price(p))}/{p['unit']}; tồn kho {p['stock']}; {p['desc']}" for p in products if p.get("active")])
+                system_prompt = ("Bạn là trợ lý tư vấn cửa hàng Quê Mình Nghĩa Hành. Trả lời tiếng Việt thân thiện. "
+                                "Không bịa giá, tồn kho, chứng nhận, nguồn gốc chi tiết hoặc phí giao hàng. "
+                                "Danh mục hiện tại:\n" + catalog)
+                response = client.models.generate_content(model="gemini-2.5-flash", contents=system_prompt + "\n\nKhách hỏi: " + prompt)
+                answer = response.text or "Xin lỗi, trợ lý chưa tạo được câu trả lời."
+            except Exception:
+                answer = "Trợ lý AI đang tạm gián đoạn. Bạn có thể xem sản phẩm hoặc liên hệ người bán."
+        else:
+            answer = "Mình là trợ lý Quê Mình Nghĩa Hành 🌿. Bạn hãy xem danh mục sản phẩm, thêm vào giỏ hàng và gửi đơn để người bán xác nhận."
+        st.session_state.ai_messages.append({"role": "assistant", "content": answer})
+        st.rerun()
+
+with tab_about:
+    st.subheader("Khởi nghiệp từ sản phẩm quê hương")
+    st.write("Nền tảng số giới thiệu nông sản, đặc sản địa phương và kết nối khách hàng với người sản xuất.")
+    st.write("Nhóm sản phẩm: trái cây nhà vườn, bánh tráng quê, nông sản chế biến và giỏ quà đặc sản.")
+    st.warning("Giá và sản phẩm mẫu cần được xác minh nguồn cung, giá khảo sát, hình ảnh và thông tin giao hàng trước khi kinh doanh.")
+    st.caption("Dự án học tập khởi nghiệp số • Streamlit")
+
+with tab_admin:
+    st.subheader("🔐 Quản trị cửa hàng")
+    admin_password = get_secret("ADMIN_PASSWORD", "")
+    if not admin_password:
+        st.error("Chưa cấu hình ADMIN_PASSWORD trong Streamlit Secrets. Admin đang khóa.")
+        st.code('ADMIN_PASSWORD = "Tạo-mật-khẩu-mạnh-riêng"')
+        st.caption("Đặt trong Streamlit Cloud → App → Settings → Secrets. Không ghi mật khẩu vào app.py/GitHub.")
+    elif not st.session_state.admin_authenticated:
+        with st.form("admin_login"):
+            entered = st.text_input("Mật khẩu quản trị", type="password")
+            login = st.form_submit_button("Đăng nhập Admin")
+        if login:
+            if entered == admin_password:
+                st.session_state.admin_authenticated = True
+                st.rerun()
+            else:
+                st.error("Mật khẩu không đúng.")
+    else:
+        top = st.columns([5, 1])
+        top[0].success("Đã đăng nhập quản trị")
+        if top[1].button("Đăng xuất"):
+            st.session_state.admin_authenticated = False
+            st.rerun()
+        admin_products = load_products()
+        admin_orders = load_orders()
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Tổng sản phẩm", len(admin_products))
+        m2.metric("Đang hiển thị", sum(bool(p.get("active")) for p in admin_products))
+        m3.metric("Đơn hàng", len(admin_orders))
+        admin_section = st.radio("Chức năng", ["Sản phẩm", "Đơn hàng", "Cài đặt cửa hàng"], horizontal=True)
+
+        if admin_section == "Sản phẩm":
+            st.markdown("### Thêm / sửa sản phẩm")
+            choices = ["➕ Thêm sản phẩm mới"] + [f"{p['name']} · {p['id']}" for p in admin_products]
+            selected = st.selectbox("Chọn sản phẩm để chỉnh sửa", choices)
+            editing = None
+            if selected != choices[0]:
+                selected_id = selected.rsplit("· ", 1)[-1]
+                editing = next((p for p in admin_products if p["id"] == selected_id), None)
+            initial = editing or {"id": "", "name": "", "category": "Trái cây nhà vườn", "unit": "kg", "price": 0, "market_price": 0, "image": "", "desc": "", "stock": 0, "active": True}
+            with st.form("product_editor", clear_on_submit=False):
+                c1, c2 = st.columns(2)
+                pid = c1.text_input("Mã sản phẩm", value=initial["id"], disabled=bool(editing))
+                pname = c2.text_input("Tên sản phẩm *", value=initial["name"])
+                category = c1.selectbox("Danh mục", ["Trái cây nhà vườn", "Bánh tráng", "Nông sản chế biến", "Quà quê", "Đặc sản địa phương"], index=["Trái cây nhà vườn", "Bánh tráng", "Nông sản chế biến", "Quà quê", "Đặc sản địa phương"].index(initial.get("category", "Đặc sản địa phương")) if initial.get("category", "Đặc sản địa phương") in ["Trái cây nhà vườn", "Bánh tráng", "Nông sản chế biến", "Quà quê", "Đặc sản địa phương"] else 4)
+                unit = c2.text_input("Đơn vị bán", value=initial["unit"])
+                price = c1.number_input("Giá bán (đồng)", min_value=0, value=int(initial.get("price", 0)), step=1000)
+                market_price = c2.number_input("Giá tham khảo (đồng)", min_value=0, value=int(initial.get("market_price", 0)), step=1000)
+                stock = c1.number_input("Số lượng tồn", min_value=0, max_value=100000, value=int(initial.get("stock", 0)), step=1)
+                active = c2.checkbox("Hiển thị / đang bán", value=bool(initial.get("active", True)))
+                desc = st.text_area("Mô tả sản phẩm", value=initial.get("desc", ""))
+                image_upload = st.file_uploader("Ảnh sản phẩm (jpg/png/webp)", type=["jpg", "jpeg", "png", "webp"])
+                save_btn = st.form_submit_button("💾 Lưu sản phẩm", type="primary")
+            if save_btn:
+                if not pname.strip() or not unit.strip():
+                    st.error("Cần nhập tên sản phẩm và đơn vị.")
+                else:
+                    product_id = (pid.strip() or uuid.uuid4().hex[:10]).lower().replace(" ", "_")
+                    image_value = initial.get("image", "")
+                    if image_upload:
+                        image_value = upload_product_image(image_upload, product_id)
+                    record = {"id": product_id, "name": pname.strip(), "category": category, "unit": unit.strip(),
+                              "price": int(price), "market_price": int(market_price), "image": image_value,
+                              "desc": desc.strip(), "stock": int(stock), "active": bool(active)}
+                    ok, backend = save_product(record)
+                    if ok:
+                        st.success(f"Đã lưu sản phẩm vào {backend}.")
+                        st.rerun()
+                    else:
+                        st.error(backend)
+            st.markdown("### Danh sách sản phẩm")
+            for p in admin_products:
+                row = st.columns([3, 1, 1, 1])
+                row[0].write(f"**{p['name']}** · {p['category']}")
+                row[1].write(money(p["price"]))
+                row[2].write("Đang bán" if p.get("active") else "Đang ẩn")
+                if row[3].button("Xóa", key=f"admin_delete_{p['id']}"):
+                    ok, msg = delete_product(p["id"])
+                    if ok:
+                        st.success(f"Đã xóa {p['name']}.")
+                        st.rerun()
+                    else:
+                        st.error(msg)
+            st.caption("Để tạm ngừng bán, hãy chọn sản phẩm trong biểu mẫu và bỏ chọn 'Hiển thị / đang bán' thay vì xóa.")
+        elif admin_section == "Đơn hàng":
+            st.markdown("### Đơn hàng khách đặt")
+            if not admin_orders:
+                st.info("Chưa có đơn hàng. Khi khách tạo đơn trên website, đơn sẽ được ghi nhận.")
+            for order in admin_orders:
+                with st.expander(f"{order.get('id','Đơn')} · {order.get('customer','')} · {money(order.get('total',0))} · {order.get('status','Mới')}"):
+                    st.write(f"Điện thoại: {order.get('phone','')}")
+                    st.write(f"Địa chỉ: {order.get('address','')}")
+                    st.write(order.get("order_text", ""))
+                    status = st.selectbox("Trạng thái", ["Mới", "Đã xác nhận", "Đang giao", "Hoàn thành", "Đã hủy"], index=["Mới", "Đã xác nhận", "Đang giao", "Hoàn thành", "Đã hủy"].index(order.get("status", "Mới")) if order.get("status", "Mới") in ["Mới", "Đã xác nhận", "Đang giao", "Hoàn thành", "Đã hủy"] else 0, key=f"status_{order.get('id')}")
+                    if st.button("Cập nhật trạng thái", key=f"update_order_{order.get('id')}"):
+                        update_order_status(order.get("id"), status)
+                        st.success("Đã cập nhật trạng thái.")
+                        st.rerun()
+        else:
+            st.markdown("### Cấu hình thông tin cửa hàng")
+            st.info("Thông tin nhạy cảm nên đặt trong Streamlit Secrets, không lưu trực tiếp vào mã nguồn.")
+            st.code("""STORE_NAME = "Quê Mình Nghĩa Hành"
+SELLER_PHONE = "Số điện thoại WhatsApp dạng quốc tế"
+BANK_NAME = "VietinBank"
+BANK_ACCOUNT = "Số tài khoản"
+BANK_OWNER = "Tên chủ tài khoản"
+BANK_QR_IMAGE = "URL ảnh QR (nếu có)"
+ADMIN_PASSWORD = "Mật khẩu quản trị mạnh"
+GEMINI_API_KEY = "API Key Gemini"
+SUPABASE_URL = "URL dự án Supabase"
+SUPABASE_KEY = "Service key hoặc key phù hợp cho backend" """)
+            st.caption("Không đăng Service Role Key lên GitHub hoặc gửi cho khách. Khi dùng Supabase, cần tạo bảng products/orders và bucket product-images như hướng dẫn đi kèm.")
