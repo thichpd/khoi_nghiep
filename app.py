@@ -457,15 +457,6 @@ bank_name = get_secret("BANK_NAME", "")
 bank_account = get_secret("BANK_ACCOUNT", "")
 bank_owner = get_secret("BANK_OWNER", "")
 bank_qr = get_secret("BANK_QR_IMAGE", "")
-# HIỂN THỊ MÃ QR VIETINBANK
-if bank_qr:
-    st.subheader("📱 Quét mã QR để thanh toán")
-
-    st.image(
-        bank_qr,
-        caption="Mã QR thanh toán VietinBank",
-        width=280
-    )
 # ================= CSS GIAO DIỆN TOÀN WEBSITE =================
 
 st.markdown("""
