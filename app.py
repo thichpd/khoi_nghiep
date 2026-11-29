@@ -49,6 +49,13 @@ SEED_PRODUCTS = [
 # Lưu ý: Giá tham khảo dự kiến, cần khảo sát và cập nhật tại địa phương.
 
 SEED_PRODUCTS = [
+   
+# DANH MỤC SẢN PHẨM QUÊ MÌNH NGHĨA HÀNH
+# price: Giá bán đề xuất (đồng)
+# market_price: Giá thị trường tham khảo (đồng)
+# Lưu ý: Giá tham khảo dự kiến, cần khảo sát và cập nhật tại địa phương.
+
+SEED_PRODUCTS = [
     {
         "id": "bt_day",
         "name": "Bánh tráng dày quê",
@@ -290,7 +297,6 @@ SEED_PRODUCTS = [
         "active": True
     }
 ]
-
 def supabase_client():
     url = get_secret("SUPABASE_URL", "")
     key = get_secret("SUPABASE_KEY", "")
