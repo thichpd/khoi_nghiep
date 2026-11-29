@@ -51,9 +51,17 @@ SEED_PRODUCTS = [
     {"id":"sau_rieng","name":"Sầu riêng Nghĩa Hành","category":"Trái cây nhà vườn","unit":"kg","price":0,"market_price":0,"image":"","desc":"Sản phẩm theo mùa; liên hệ nhóm để xác nhận loại, giá và nguồn cung.","stock":0,"active":False},
     {"id":"combo_qua","name":"Giỏ quà đặc sản Nghĩa Hành","category":"Quà quê","unit":"giỏ","price":0,"market_price":0,"image":"","desc":"Kết hợp các sản phẩm địa phương theo nhu cầu và nguồn hàng thực tế.","stock":0,"active":False},
     {"id":"chanh_huong","name":"Chanh hương","category":"Nông sản chế biến","unit":"kg","price":0,"market_price":0,"image":"","desc":"Cập nhật giá và tình trạng cung ứng trước khi nhận đơn.","stock":0,"active":False},
-    {"id":"dau_den","name":"Đậu đen","category":"Nông sản","unit":"kg","price":0,"market_price":0,"image":"Dau-den.jpg","desc":"Đậu đen, phù hợp nấu chè, nấu nước hoặc nấu xôi.","stock":30,"active":True},
-    {"id":"dau_phung_ep","name":"Dầu phụng ép nguyên chất","category":"Dầu ăn","unit":"lít","price":0,"market_price":0,"image":"Dầu phụng ép nguyên chất.jpg","desc":"Dầu phụng ép nguyên chất, thơm vị đậu phụng, dùng để chiên, xào hoặc phi hành.","stock":30,"active":True},
-    {"id":"ga_vuon","name":"Gà vườn","category":"Thực phẩm tươi","unit":"kg","price":0,"market_price":0,"image":"Gà vườn.jpg","desc":"Gà vườn, phù hợp luộc, hấp, nướng hoặc kho.","stock":30,"active":True},
+   {"id":"chanh_tuoi","name":"Chanh tươi","category":"Trái cây","unit":"kg","price":0,"market_price":0,"image":"chanh_tuoi.jpg","desc":"Chanh tươi, dùng pha nước và nêm món ăn.","stock":30,"active":True},
+    {"id":"dau_den","name":"Đậu đen","category":"Nông sản","unit":"kg","price":0,"market_price":0,"image":"dau-den.jpg","desc":"Đậu đen, phù hợp nấu chè, nấu nước hoặc nấu xôi.","stock":30,"active":True},
+    {"id":"dau_do","name":"Đậu đỏ","category":"Nông sản","unit":"kg","price":0,"market_price":0,"image":"dau_do.jpg","desc":"Đậu đỏ, phù hợp nấu chè hoặc nấu xôi.","stock":30,"active":True},
+    {"id":"dau_phung_ep","name":"Dầu phụng ép nguyên chất","category":"Dầu ăn","unit":"lít","price":0,"market_price":0,"image":"dau_phung_ep_nguyen_chat.jpg","desc":"Dầu phụng ép nguyên chất, dùng để chiên, xào hoặc phi hành.","stock":30,"active":True},
+    {"id":"dau_phung","name":"Đậu phụng","category":"Nông sản","unit":"kg","price":0,"market_price":0,"image":"dau_phung.jpg","desc":"Đậu phụng, phù hợp để rang, luộc hoặc nấu ăn.","stock":30,"active":True},
+    {"id":"dau_xanh","name":"Đậu xanh","category":"Nông sản","unit":"kg","price":0,"market_price":0,"image":"dau_xanh.jpg","desc":"Đậu xanh, phù hợp nấu chè, nấu cháo hoặc nấu xôi.","stock":30,"active":True},
+    {"id":"ga_vuon","name":"Gà vườn","category":"Thực phẩm tươi","unit":"kg","price":0,"market_price":0,"image":"ga_vuon.jpg","desc":"Gà vườn, phù hợp luộc, hấp, nướng hoặc kho.","stock":30,"active":True},
+    {"id":"hat_sen_kho","name":"Hạt sen khô","category":"Nông sản","unit":"kg","price":0,"market_price":0,"image":"hat_sen_kho.jpg","desc":"Hạt sen khô, dùng nấu chè hoặc hầm.","stock":30,"active":True},
+    {"id":"khoai_lang","name":"Khoai lang","category":"Nông sản","unit":"kg","price":0,"market_price":0,"image":"khoai lang.jpg","desc":"Khoai lang, phù hợp luộc, hấp hoặc nướng.","stock":30,"active":True},
+    {"id":"mit","name":"Mít","category":"Trái cây","unit":"kg","price":0,"market_price":0,"image":"mit.jpg","desc":"Mít, dùng ăn tươi khi chín.","stock":30,"active":True},
+    {"id":"nam_rom","name":"Nấm rơm","category":"Thực phẩm tươi","unit":"kg","price":0,"market_price":0,"image":"nam_rom.jpg","desc":"Nấm rơm, dùng để xào, kho hoặc nấu canh.","stock":30,"active":True},
 ]
 
 def supabase_client():
