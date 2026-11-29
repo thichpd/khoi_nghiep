@@ -443,10 +443,8 @@ if "ai_messages" not in st.session_state:
     st.session_state.ai_messages = []
 if "admin_authenticated" not in st.session_state:
     st.session_state.admin_authenticated = False
-
 products = load_products()
 product_by_id = {p["id"]: p for p in products}
-
 # Store settings from secrets/environment; do not store credentials in source code.
 store_name = get_secret("STORE_NAME", "Quê Mình Nghĩa Hành")
 seller_phone = get_secret("SELLER_PHONE", "")
@@ -454,55 +452,7 @@ bank_name = get_secret("BANK_NAME", "")
 bank_account = get_secret("BANK_ACCOUNT", "")
 bank_owner = get_secret("BANK_OWNER", "")
 bank_qr = get_secret("BANK_QR_IMAGE", "")
-
-
-
 # ================= CSS GIAO DIỆN TOÀN WEBSITE =================
-
-
-st.markdown("""
-<style>
-.brand-title {
-    font-size: 64px !important;
-    font-weight: 900 !important;
-    color: #17632f !important;
-    text-align: center;
-    line-height: 1.3 !important;
-    margin-bottom: 15px !important;
-}
-
-.brand-subtitle {
-    font-size: 46px !important;
-    font-weight: 800 !important;
-    color: #d18b00 !important;
-    text-align: center;
-    margin-bottom: 18px !important;
-}
-
-.brand-description {
-    font-size: 28px !important;
-    font-weight: 700 !important;
-    color: #287342 !important;
-    text-align: center;
-    line-height: 1.5 !important;
-}
-
-@media (max-width: 600px) {
-    .brand-title {font-size: 38px !important;}
-    .brand-subtitle {font-size: 28px !important;}
-    .brand-description {font-size: 19px !important;}
-}
-</style>
-
-<div class="brand-title">🌿 Quê Mình Nghĩa Hành</div>
-<div class="brand-subtitle">Tinh hoa nông sản quê nhà</div>
-<div class="brand-description">
-    Kết nối nông sản địa phương – Lan tỏa giá trị quê hương
-</div>
-""", unsafe_allow_html=True)
-
-# ================= KẾT THÚC CSS =================
-
 st.markdown("""
 <div class="hero">
     <h1>🌿 Quê Mình Nghĩa Hành</h1>
