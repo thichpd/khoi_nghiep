@@ -497,17 +497,50 @@ h2 {font-size: 34px !important;}
 h3 {font-size: 27px !important;}
 
 /* MENU 5 MỤC */
-.stTabs [data-baseweb="tab"] {
-    font-size: 24px !important;
-    font-weight: 800 !important;
-    padding: 15px 20px !important;
+/* MENU 5 MỤC TRÊN MỘT HÀNG */
+.stTabs [data-baseweb="tab-list"] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: 100% !important;
 }
 
-/* NÚT BẤM */
-.stButton button {
-    font-size: 20px !important;
-    font-weight: 700 !important;
-    min-height: 55px !important;
+.stTabs [data-baseweb="tab"] {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    justify-content: center !important;
+    padding: 18px 5px !important;
+    min-height: 75px !important;
+    font-size: 23px !important;
+    font-weight: 900 !important;
+}
+
+.stTabs [data-baseweb="tab"] p {
+    font-size: 23px !important;
+    font-weight: 900 !important;
+    white-space: nowrap !important;
+}
+
+/* ĐIỆN THOẠI */
+@media (max-width: 600px) {
+    .hero h1 {font-size: 38px !important;}
+    .hero h2 {font-size: 27px !important;}
+    .hero p {font-size: 19px !important;}
+
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 2px !important;
+    }
+
+    .stTabs [data-baseweb="tab"] {
+        font-size: 12px !important;
+        padding: 10px 2px !important;
+    }
+
+    .stTabs [data-baseweb="tab"] p {
+        font-size: 12px !important;
+    }
 }
 
 /* GIÁ SẢN PHẨM */
@@ -523,10 +556,7 @@ h3 {font-size: 27px !important;}
     .hero h2 {font-size: 27px !important;}
     .hero p {font-size: 19px !important;}
 
-    .stTabs [data-baseweb="tab"] {
-        font-size: 15px !important;
-        padding: 8px 5px !important;
-    }
+   
 }
 
 </style>
