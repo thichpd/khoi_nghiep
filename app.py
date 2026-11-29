@@ -614,26 +614,52 @@ st.markdown("""
 
 /* MENU */
 
+
+import streamlit as st
+
+# CSS MENU
+st.markdown("""
+<style>
 .stTabs [data-baseweb="tab-list"] {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    gap: 5px !important;
-    width: 100% !important;
+    justify-content: center;
+    gap: 16px;
+    background: #176B3B;
+    padding: 20px 24px;
+    border-radius: 18px;
+    flex-wrap: wrap;
 }
 
 .stTabs [data-baseweb="tab"] {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    min-height: 230px !important;
-    padding: 30px 3px !important;
-    font-size: 200px !important;
-    font-weight: 900 !important;
+    height: 90px;
+    padding: 0 28px;
+    background: white;
+    border: 3px solid #DCEFE2;
+    border-radius: 14px;
+    font-size: 40px !important;
+    font-weight: 700 !important;
 }
 
 .stTabs [data-baseweb="tab"] p {
-    font-size: 200px !important;
-    font-weight: 900 !important;
+    font-size: 40px !important;
+    font-weight: 700 !important;
 }
+
+.stTabs [aria-selected="true"] {
+    background: #FFCC33 !important;
+    border-color: #FFCC33 !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# MENU
+tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    "🛍️ Sản phẩm",
+    "🛒 Giỏ hàng & đặt mua",
+    "🤖 Trợ lý AI",
+    "ℹ️ Giới thiệu",
+    "🔒 Admin"
+])
+
 
 
 /* MÀN HÌNH ĐIỆN THOẠI */
