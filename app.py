@@ -455,21 +455,87 @@ bank_account = get_secret("BANK_ACCOUNT", "")
 bank_owner = get_secret("BANK_OWNER", "")
 bank_qr = get_secret("BANK_QR_IMAGE", "")
 
+
 st.markdown("""
 <style>
-.stApp{background:#f7faf5}
-.hero{padding:26px 30px;border-radius:22px;color:#fff;background:linear-gradient(120deg,#174d2c,#3d8b50);margin-bottom:18px}
-.hero h1{color:white;margin:0;font-size:2.1rem}.hero p{color:#e9f5e9;margin:8px 0 0}
-.price{font-size:1.2rem;font-weight:700;color:#1b7138}.muted{color:#778078;font-size:.9rem}
+.stApp {
+    background: #f7faf5;
+}
+.hero {
+    padding: 35px 25px;
+    border-radius: 22px;
+    color: white;
+    background: linear-gradient(120deg, #174d2c, #3d8b50);
+    margin-bottom: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+.hero h1 {
+    color: white;
+    font-size: 42px;
+    font-weight: 900;
+    margin: 0 0 12px 0;
+}
+.hero h2 {
+    color: #ffe08a;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 5px 0;
+}
+.hero p {
+    color: #ffffff;
+    font-size: 20px;
+    margin: 10px 0;
+}
+.hero-subtitle {
+    background: #fff8e8;
+    padding: 18px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.hero-subtitle h3 {
+    color: #245b32;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+}
+.hero-subtitle p {
+    color: #654b2d;
+    font-size: 18px;
+    margin: 0;
+}
+.price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1b7138;
+}
+.muted {
+    color: #778078;
+    font-size: .9rem;
+}
+@media (max-width: 600px) {
+    .hero h1 {font-size: 29px;}
+    .hero h2 {font-size: 21px;}
+    .hero p {font-size: 16px;}
+    .hero-subtitle h3 {font-size: 21px;}
+    .hero-subtitle p {font-size: 15px;}
+}
 </style>
 """, unsafe_allow_html=True)
+
 st.markdown(f"""
 <div class="hero">
-<h1>🌿 {store_name}</h1>
-<p>Nông sản quê • Sản phẩm địa phương • Kết nối người bán và khách hàng</p>
-<p><b>Đặc sản Nghĩa Hành – Quảng Ngãi</b></p>
+    <h1>🌿 {store_name}</h1>
+    <h2>Tinh hoa nông sản quê nhà</h2>
+    <p>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</p>
+</div>
+<div class="hero-subtitle">
+    <h3>ĐẶC SẢN NGHĨA HÀNH – QUẢNG NGÃI</h3>
+    <p>Nông sản quê • Sản phẩm địa phương • Kết nối người bán và khách hàng</p>
 </div>
 """, unsafe_allow_html=True)
+
 
 with st.sidebar:
     st.header("🌿 Quê Mình Nghĩa Hành")
