@@ -457,6 +457,15 @@ bank_name = get_secret("BANK_NAME", "")
 bank_account = get_secret("BANK_ACCOUNT", "")
 bank_owner = get_secret("BANK_OWNER", "")
 bank_qr = get_secret("BANK_QR_IMAGE", "")
+if bank_qr:
+    if os.path.isfile(bank_qr):
+        st.image(
+            bank_qr,
+            caption="Quét mã QR VietinBank để thanh toán",
+            width=280
+        )
+    else:
+        st.warning(f"Không tìm thấy ảnh QR: {bank_qr}")
 # ================= CSS GIAO DIỆN TOÀN WEBSITE =================
 
 st.markdown("""
