@@ -566,23 +566,52 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 # ================= GIAO DIỆN TIÊU ĐỀ VÀ MENU =================
+
+import streamlit as st
+
+# CSS MENU
 st.markdown("""
 <style>
-
-/* KHUNG TIÊU ĐỀ */
-.hero {
-    width: 100%;
-    text-align: center;
-    padding: 55px 20px 50px 20px;
-    margin: 0 auto 30px auto;
-    background: linear-gradient(135deg, #e8f5e9, #c8e6c9, #a5d6a7);
-    border: 2px solid #b5d8b7;
-    border-radius: 24px;
-    box-shadow: 0 6px 20px rgba(23,101,47,0.13);
+.stTabs [data-baseweb="tab-list"] {
+    justify-content: center;
+    gap: 16px;
+    background: #176B3B;
+    padding: 60px 60px;
+    border-radius: 60px;
+    flex-wrap: wrap;
 }
 
-/* TÊN WEBSITE */
-.hero h1 {
+.stTabs [data-baseweb="tab"] {
+    height: 90px;
+    padding: 0 28px;
+    background: white;
+    border: 3px solid #DCEFE2;
+    border-radius: 14px;
+    font-size: 40px !important;
+    font-weight: 700 !important;
+}
+
+.stTabs [data-baseweb="tab"] p {
+    font-size: 40px !important;
+    font-weight: 700 !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background: #FFCC33 !important;
+    border-color: #FFCC33 !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# MENU
+tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    "🛍️ Sản phẩm",
+    "🛒 Giỏ hàng & đặt mua",
+    "🤖 Trợ lý AI",
+    "ℹ️ Giới thiệu",
+    "🔒 Admin"
+])
+
     color: #17652f !important;
     font-size: 64px !important;
     font-weight: 900 !important;
