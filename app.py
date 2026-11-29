@@ -41,14 +41,12 @@ def safe_write_json(path, data):
         json.dump(data, f, ensure_ascii=False, indent=2)
     temp.replace(path)
 
-SEED_PRODUCTS = [
     
 # DANH MỤC SẢN PHẨM QUÊ MÌNH NGHĨA HÀNH
 # price: Giá bán đề xuất (đồng)
 # market_price: Giá thị trường tham khảo (đồng)
 # Lưu ý: Giá tham khảo dự kiến, cần khảo sát và cập nhật tại địa phương.
 
-SEED_PRODUCTS = [
    
 # DANH MỤC SẢN PHẨM QUÊ MÌNH NGHĨA HÀNH
 # price: Giá bán đề xuất (đồng)
