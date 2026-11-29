@@ -617,16 +617,6 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "ℹ️ Giới thiệu",
     "🔒 Admin"
 ])
-{
-    color: #17652f !important;
-    font-size: 64px !important;
-    font-weight: 900 !important;
-    text-align: center !important;
-    line-height: 1.25 !important;
-    margin: 0 0 22px 0 !important;
-    letter-spacing: 1px !important;
-}
-
 /* KHẨU HIỆU */
 .hero h2 {
     color: #d17b00 !important;
