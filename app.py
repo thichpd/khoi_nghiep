@@ -453,6 +453,85 @@ bank_account = get_secret("BANK_ACCOUNT", "")
 bank_owner = get_secret("BANK_OWNER", "")
 bank_qr = get_secret("BANK_QR_IMAGE", "")
 # ================= CSS GIAO DIỆN TOÀN WEBSITE =================
+
+st.markdown("""
+<style>
+
+/* BANNER ĐẦU TRANG */
+.hero {
+    padding: 45px 20px;
+    border-radius: 24px;
+    background: linear-gradient(120deg, #174d2c, #3d8b50);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: white !important;
+    font-size: 80px !important;
+    font-weight: 900 !important;
+    margin: 0 0 20px 0 !important;
+}
+
+.hero h2 {
+    color: #ffe08a !important;
+    font-size: 56px !important;
+    font-weight: 800 !important;
+    margin: 0 0 18px 0 !important;
+}
+
+.hero p {
+    color: white !important;
+    font-size: 34px !important;
+    font-weight: 700 !important;
+}
+
+/* CHỮ TO TOÀN WEBSITE */
+p, label, li {
+    font-size: 19px !important;
+    line-height: 1.6 !important;
+}
+
+h1 {font-size: 42px !important;}
+h2 {font-size: 34px !important;}
+h3 {font-size: 27px !important;}
+
+/* MENU 5 MỤC */
+.stTabs [data-baseweb="tab"] {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    padding: 15px 20px !important;
+}
+
+/* NÚT BẤM */
+.stButton button {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    min-height: 55px !important;
+}
+
+/* GIÁ SẢN PHẨM */
+.price {
+    font-size: 27px !important;
+    font-weight: 900 !important;
+    color: #d62828 !important;
+}
+
+/* ĐIỆN THOẠI */
+@media (max-width: 600px) {
+    .hero h1 {font-size: 38px !important;}
+    .hero h2 {font-size: 27px !important;}
+    .hero p {font-size: 19px !important;}
+
+    .stTabs [data-baseweb="tab"] {
+        font-size: 15px !important;
+        padding: 8px 5px !important;
+    }
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 st.markdown("""
 <div class="hero">
     <h1>🌿 Quê Mình Nghĩa Hành</h1>
@@ -460,6 +539,95 @@ st.markdown("""
     <p>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</p>
 </div>
 """, unsafe_allow_html=True)
+
+# ================= CSS GIAO DIỆN TOÀN WEBSITE =================
+
+st.markdown("""
+<style>
+
+/* BANNER ĐẦU TRANG */
+.hero {
+    padding: 45px 20px;
+    border-radius: 24px;
+    background: linear-gradient(120deg, #174d2c, #3d8b50);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: white !important;
+    font-size: 80px !important;
+    font-weight: 900 !important;
+    margin: 0 0 20px 0 !important;
+}
+
+.hero h2 {
+    color: #ffe08a !important;
+    font-size: 56px !important;
+    font-weight: 800 !important;
+    margin: 0 0 18px 0 !important;
+}
+
+.hero p {
+    color: white !important;
+    font-size: 34px !important;
+    font-weight: 700 !important;
+}
+
+/* CHỮ TO TOÀN WEBSITE */
+p, label, li {
+    font-size: 19px !important;
+    line-height: 1.6 !important;
+}
+
+h1 {font-size: 42px !important;}
+h2 {font-size: 34px !important;}
+h3 {font-size: 27px !important;}
+
+/* MENU 5 MỤC */
+.stTabs [data-baseweb="tab"] {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    padding: 15px 20px !important;
+}
+
+/* NÚT BẤM */
+.stButton button {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    min-height: 55px !important;
+}
+
+/* GIÁ SẢN PHẨM */
+.price {
+    font-size: 27px !important;
+    font-weight: 900 !important;
+    color: #d62828 !important;
+}
+
+/* ĐIỆN THOẠI */
+@media (max-width: 600px) {
+    .hero h1 {font-size: 38px !important;}
+    .hero h2 {font-size: 27px !important;}
+    .hero p {font-size: 19px !important;}
+
+    .stTabs [data-baseweb="tab"] {
+        font-size: 15px !important;
+        padding: 8px 5px !important;
+    }
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div class="hero">
+    <h1>🌿 Quê Mình Nghĩa Hành</h1>
+    <h2>Tinh hoa nông sản quê nhà</h2>
+    <p>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</p>
+</div>
+# ================= KẾT THÚC CSS GIAO DIỆN TOÀN WEBSITE =================
+
 
 with st.sidebar:
     st.header("🌿 Quê Mình Nghĩa Hành")
