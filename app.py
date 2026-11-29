@@ -498,25 +498,37 @@ h3 {font-size: 27px !important;}
 
 /* MENU 5 MỤC TRÊN MỘT HÀNG */
 
+/* MENU 5 MỤC */
 .stTabs [data-baseweb="tab-list"] {
     display: flex !important;
+    justify-content: center !important;
     flex-wrap: nowrap !important;
-    gap: 5px !important;
-    width: 100% !important;
+    gap: 16px !important;
+    background: #176B3B !important;
+    padding: 20px !important;
+    border-radius: 18px !important;
 }
 
 .stTabs [data-baseweb="tab"] {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    min-height: 230px !important;
-    padding: 30px 3px !important;
-    font-size: 200px !important;
-    font-weight: 900 !important;
+    flex: 1 1 auto !important;
+    min-height: 90px !important;
+    padding: 10px 20px !important;
+    background: #FFFFFF !important;
+    border: 2px solid #DCEFE2 !important;
+    border-radius: 14px !important;
+    font-size: 40px !important;
+    font-weight: 700 !important;
 }
 
 .stTabs [data-baseweb="tab"] p {
-    font-size: 200px !important;
-    font-weight: 900 !important;
+    font-size: 40px !important;
+    font-weight: 700 !important;
+    color: #174B2C !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background: #FFCC33 !important;
+    border-color: #FFCC33 !important;
 }
 
 /* ĐIỆN THOẠI */
@@ -551,13 +563,9 @@ h3 {font-size: 27px !important;}
     .hero h1 {font-size: 38px !important;}
     .hero h2 {font-size: 27px !important;}
     .hero p {font-size: 19px !important;}
-
-   
 }
-
 </style>
 """, unsafe_allow_html=True)
-
 st.markdown("""
 <div class="hero">
     <h1>🌿 Quê Mình Nghĩa Hành</h1>
