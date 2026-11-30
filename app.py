@@ -222,7 +222,7 @@ SEED_PRODUCTS = [
         "unit": "kg",
         "price": 38000,
         "market_price": 42000,
-        "image": "dau_phung_.jpg",
+        "image": "dau_phung.jpg",
         "desc": "Đậu phụng quê, phù hợp rang, luộc hoặc chế biến món ăn.",
         "stock": 30,
         "active": True
