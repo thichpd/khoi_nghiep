@@ -21,7 +21,7 @@ ORDERS_FILE = DATA_DIR / "orders.json"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-st.set_page_config(page_title="Quê Mình Nghĩa Hành | Nông sản quê", page_icon="🌿", layout="wide")
+st.set_page_config(page_title="NỀN TẢNG SỐ QUẢNG BÁ VÀ KẾT NỐI TIÊU THỤ NÔNG SẢN, ĐẶC SẢN ĐỊA PHƯƠNG -  NGHĨA HÀNH, TỈNH QUẢNG NGÃI | Nông sản quê", page_icon="🌿", layout="wide")
 
 def get_secret(key, default=""):
     try:
