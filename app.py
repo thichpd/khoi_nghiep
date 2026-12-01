@@ -926,7 +926,7 @@ with tab_admin:
                     else:
                         st.error(msg)
             st.caption("Để tạm ngừng bán, hãy chọn sản phẩm trong biểu mẫu và bỏ chọn 'Hiển thị / đang bán' thay vì xóa.")
-                        elif admin_section == "Đơn hàng":
+        elif admin_section == "Đơn hàng":
             st.markdown("### Đơn hàng khách đặt")
             if admin_orders:
                 df_export = pd.DataFrame(admin_orders)
@@ -937,7 +937,6 @@ with tab_admin:
                     file_name=f"Nhat_ky_don_hang_QueMinhNghiaHanh_{datetime.now().strftime('%Y%m%d')}.csv",
                     mime="text/csv"
                 )
-            st.markdown("### Đơn hàng khách đặt")
             if not admin_orders:
                 st.info("Chưa có đơn hàng. Khi khách tạo đơn trên website, đơn sẽ được ghi nhận.")
             for order in admin_orders:
