@@ -926,21 +926,21 @@ with tab_admin:
                     else:
                         st.error(msg)
             st.caption("Để tạm ngừng bán, hãy chọn sản phẩm trong biểu mẫu và bỏ chọn 'Hiển thị / đang bán' thay vì xóa.")
-        elif admin_section == "Đơn hàng":
-                    elif admin_section == "Đơn hàng":
-            st.markdown("### Đơn hàng khách đặt")
-            if admin_orders:
-                df_export = pd.DataFrame(admin_orders)
-                csv_export = df_export.to_csv(index=False).encode("utf-8-sig")
-                st.download_button(
-                    label="📥 Xuất Nhật ký đơn hàng (.CSV)",
-                    data=csv_export,
-                    file_name=f"Nhat_ky_don_hang_QueMinhNghiaHanh_{datetime.now().strftime('%Y%m%d')}.csv",
-                    mime="text/csv"
-                )
+                elif admin_section == "Đơn hàng":
+                    st.markdown("### Đơn hàng khách đặt")
+                    if admin_orders:
+                        df_export = pd.DataFrame(admin_orders)
+                        csv_export = df_export.to_csv(index=False).encode("utf-8-sig")
+                        st.download_button(
+                            label="📥 Xuất Nhật ký đơn hàng (.CSV)",
+                            data=csv_export,
+                            file_name=f"Nhat_ky_don_hang_QueMinhNghiaHanh_{datetime.now().strftime('%Y%m%d')}.csv",
+                            mime="text/csv"
+                        )
             if not admin_orders:
                 st.info("Chưa có đơn hàng. Khi khách tạo đơn trên website, đơn sẽ được ghi nhận.")
             for order in admin_orders:
+                with st.expander(f"{order.get('id','Đơn')} · {order.get('customer','')} · {money(order.get('total',0))} · {order.get('status','Mới')}"):
             st.markdown("### Đơn hàng khách đặt")
             if not admin_orders:
                 st.info("Chưa có đơn hàng. Khi khách tạo đơn trên website, đơn sẽ được ghi nhận.")
