@@ -4,6 +4,7 @@ import uuid
 import urllib.parse
 from datetime import datetime
 from pathlib import Path
+import pandas as pd
 
 import streamlit as st
 # ==============================
@@ -761,6 +762,85 @@ with tab_about:
     st.write("Nhóm sản phẩm: trái cây nhà vườn, bánh tráng quê, nông sản chế biến và giỏ quà đặc sản.")
     st.warning("Giá và sản phẩm mẫu cần được xác minh nguồn cung, giá khảo sát, hình ảnh và thông tin giao hàng trước khi kinh doanh.")
     st.caption("Dự án học tập khởi nghiệp số • Streamlit")
+# --- HÀM LƯU ĐƠN HÀNG KHI KHÁCH ĐẶT (Dùng ở tab Giỏ hàng) ---
+def save_order_to_db(order_data, supabase_client=None):
+    # 1. Lưu lên Supabase (Ưu tiên)
+    if supabase_client:
+        try:
+            supabase_client.table("orders").insert(order_data).execute()
+        except Exception as e:
+            st.warning(f"Lưu dự phòng cục bộ do lỗi kết nối DB: {e}")
+            
+    # 2. Luôn lưu dự phòng vào tệp orders.json cục bộ
+    backup_file = "orders.json"
+    orders_list = []
+    if os.path.exists(backup_file):
+        with open(backup_file, "r", encoding="utf-8") as f:
+            orders_list = json.load(f)
+    orders_list.insert(0, order_data)
+    with open(backup_file, "w", encoding="utf-8") as f:
+        json.dump(orders_list, f, ensure_ascii=False, indent=2)
+
+# --- GIAO DIỆN QUẢN LÝ & XUẤT NHẬT KÝ TRONG TAB ADMIN ---
+def render_admin_orders(supabase_client=None):
+    st.subheader("📋 Nhật ký Đơn hàng & Minh chứng Vận hành")
+    
+    orders_data = []
+    # Lấy dữ liệu từ Supabase
+    if supabase_client:
+        try:
+            res = supabase_client.table("orders").select("*").order("created_at", desc=True).execute()
+            orders_data = res.data
+        except Exception as e:
+            st.error("Không thể tải dữ liệu từ Supabase, đang đọc từ tệp dự phòng.")
+            
+    # Nếu Supabase trống hoặc lỗi, đọc từ orders.json
+    if not orders_data and os.path.exists("orders.json"):
+        with open("orders.json", "r", encoding="utf-8") as f:
+            orders_data = json.load(f)
+
+    if not orders_data:
+        st.info("Chưa có đơn hàng nào được ghi nhận trên hệ thống.")
+        return
+
+    df_orders = pd.DataFrame(orders_data)
+
+    # 1. Hiển thị chỉ số tổng quan (KPI) cho Ban Giám Khảo xem
+    col1, col2, col3 = st.columns(3)
+    col1.metric("Tổng số đơn hàng", f"{len(df_orders)} đơn")
+    if "total_amount" in df_orders.columns:
+        total_rev = df_orders["total_amount"].sum()
+        col2.metric("Tổng doanh thu ghi nhận", f"{total_rev:,.0f} đ")
+    if "status" in df_orders.columns:
+        completed = len(df_orders[df_orders["status"] == "Hoàn thành"])
+        col3.metric("Đơn hoàn thành", f"{completed} đơn")
+
+    # 2. Bảng dữ liệu nhật ký đơn hàng
+    st.dataframe(df_orders, use_container_width=True)
+
+    # 3. Nút xuất file CSV (Mở bằng Excel, hỗ trợ font tiếng Việt UTF-8-SIG)
+    csv_data = df_orders.to_csv(index=False).encode("utf-8-sig")
+    st.download_button(
+        label="📥 Xuất Nhật ký đơn hàng (.CSV) làm minh chứng",
+        data=csv_data,
+        file_name=f"Nhat_ky_don_hang_QueMinhNghiaHanh_{datetime.now().strftime('%Y%m%d')}.csv",
+        mime="text/csv"
+    )
+
+    # 4. Cập nhật trạng thái đơn hàng trực tiếp
+    st.markdown("---")
+    st.write("**Cập nhật trạng thái xử lý đơn hàng:**")
+    if "order_code" in df_orders.columns:
+        selected_code = st.selectbox("Chọn mã đơn hàng:", df_orders["order_code"].tolist())
+        new_status = st.selectbox("Trạng thái mới:", ["Mới", "Đã xác nhận", "Đang giao", "Hoàn thành", "Đã hủy"])
+        if st.button("Lưu trạng thái"):
+            if supabase_client:
+                try:
+                    supabase_client.table("orders").update({"status": new_status}).eq("order_code", selected_code).execute()
+                    st.success(f"Đã cập nhật đơn {selected_code} sang trạng thái: {new_status}")
+                    st.rerun()
+                except Exception as e:
+                    st.error(f"Lỗi cập nhật: {e}")
 
 with tab_admin:
     st.subheader("🔐 Quản trị cửa hàng")
