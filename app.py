@@ -746,7 +746,7 @@ with tab_ai:
                 system_prompt = ("Bạn là trợ lý tư vấn cửa hàng Quê Mình Nghĩa Hành. Trả lời tiếng Việt thân thiện. "
                                 "Không bịa giá, tồn kho, chứng nhận, nguồn gốc chi tiết hoặc phí giao hàng. "
                                 "Danh mục hiện tại:\n" + catalog)
-                response = client.models.generate_content(model="gemini-2.5-flash-lite", contents=system_prompt + "\n\nKhách hỏi: " + prompt)
+                response = client.models.generate_content(model="gemini-3.5-flash-lite", contents=system_prompt + "\n\nKhách hỏi: " + prompt)
                 answer = response.text or "Xin lỗi, trợ lý chưa tạo được câu trả lời."
             except Exception:
                 answer = "Trợ lý AI đang tạm gián đoạn. Bạn có thể xem sản phẩm hoặc liên hệ người bán."
