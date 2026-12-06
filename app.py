@@ -151,7 +151,7 @@ SEED_PRODUCTS = [
         "unit": "giỏ",
         "price": 0,
         "market_price": 0,
-        "image": "",
+        "image": "gio qua que.jpg",
         "desc": "Giỏ quà kết hợp các đặc sản địa phương theo nhu cầu khách hàng.",
         "stock": 0,
         "active": False
