@@ -573,6 +573,21 @@ h3 {font-size: 27px !important;}
 </style>
 """, unsafe_allow_html=True)
 st.markdown("""
+<style>
+/* KÍCH THƯỚC LOGO TRANG CHỦ */
+.hero h1 img {
+    width: 60px !important;
+    height: 60px !important;
+    max-width: 60px !important;
+    max-height: 60px !important;
+    min-width: 60px !important;
+    object-fit: contain !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    border-radius: 50%;
+    margin-right: 15px !important;
+}
+</style>
 <div class="hero">
     <h1>
         <img src="https://raw.githubusercontent.com/thichpd/khoi_nghiep/main/assets/logo.jpg"
@@ -582,8 +597,8 @@ st.markdown("""
     <h2>Tinh hoa nông sản quê nhà</h2>
     <p>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</p>
 </div>
-
 """, unsafe_allow_html=True)
+
 import streamlit as st
 
 # CSS MENU
