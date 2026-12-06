@@ -581,7 +581,7 @@ st.markdown("""
 #</div>
 */
 <div class="hero">
-    <h1><img src="https://githubusercontent.com" alt="Logo Quê Mình Nghĩa Hành" style="height: 55px; vertical-align: middle; margin-right: 12px;">Quê Mình Nghĩa Hành</h1>
+    <h1><img src="https://github.com" alt="" style="height: 55px; vertical-align: middle; margin-right: 12px; border-radius: 50%;">Quê Mình Nghĩa Hành</h1>
     <h2>Tinh hoa nông sản quê nhà</h2>
     <p>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</p>
 </div>
