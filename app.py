@@ -580,10 +580,24 @@ st.markdown("""
 #   <p>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</p>
 #</div>
 */
+
 <div class="hero">
-    <h1><img src="https://githubusercontent.com/thichpd/khoi_nghiep/main/assets/logo.jpg" alt="logo" style="display: inline-block !important; width: 55px !important; height: 55px !important; object-fit: cover; vertical-align: middle; margin-right: 12px; border-radius: 50%; opacity: 1 !important; visibility: visible !important;">Quê Mình Nghĩa Hành</h1>
+    <h1>
+        <img src="https://raw.githubusercontent.com/thichpd/khoi_nghiep/main/assets/logo.jpg"
+             alt="Logo Quê Mình Nghĩa Hành"
+             style="display: inline-block !important;
+                    width: 65px !important;
+                    height: 65px !important;
+                    object-fit: cover;
+                    vertical-align: middle;
+                    margin-right: 15px;
+                    border-radius: 50%;
+                    opacity: 1 !important;
+                    visibility: visible !important;">
+        Quê Mình Nghĩa Hành
+    </h1>
     <h2>Tinh hoa nông sản quê nhà</h2>
-    <p>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</p>
+    <h2>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</h2>
 </div>
 """, unsafe_allow_html=True)
 import streamlit as st
