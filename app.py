@@ -595,8 +595,8 @@ st.markdown("""
              alt="Logo Quê Mình Nghĩa Hành">
         QUÊ MÌNH NGHĨA HÀNH
     </h1>
-    <h1>Tinh hoa nông sản quê nhà</h1>
-    <h1>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</h1>
+    <h2>Tinh hoa nông sản quê nhà</h2>
+    <h2>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</h2>
 </div>
 """, unsafe_allow_html=True)
 
