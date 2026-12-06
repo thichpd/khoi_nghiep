@@ -596,7 +596,7 @@ st.markdown("""
         Quê Mình Nghĩa Hành
     </h1>
     <h2>Tinh hoa nông sản quê nhà</h2>
-    <p>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</p>
+    <h1>Kết nối nông sản địa phương – Lan tỏa giá trị quê hương</h1>
 </div>
 """, unsafe_allow_html=True)
 
