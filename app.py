@@ -149,11 +149,11 @@ SEED_PRODUCTS = [
         "name": "Giỏ quà đặc sản Nghĩa Hành",
         "category": "Quà quê",
         "unit": "giỏ",
-        "price": 0,
-        "market_price": 0,
+        "price": 300000-400000,
+        "market_price": 350000-500000,
         "image": "gio_qua_que.jpg",
         "desc": "Giỏ quà kết hợp các đặc sản địa phương theo nhu cầu khách hàng.",
-        "stock": 0,
+        "stock": 10,
         "active": True
     },
     {
