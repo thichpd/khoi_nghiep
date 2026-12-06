@@ -154,7 +154,7 @@ SEED_PRODUCTS = [
         "image": "gio_qua_que.jpg",
         "desc": "Giỏ quà kết hợp các đặc sản địa phương theo nhu cầu khách hàng.",
         "stock": 0,
-        "active": False
+        "active": True
     },
     {
         "id": "chanh_huong",
