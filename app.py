@@ -576,17 +576,17 @@ st.markdown("""
 <style>
 /* KÍCH THƯỚC LOGO TRANG CHỦ */
 .hero h1 img {
-    width: 100px !important;
-    height: 100px !important;
-    max-width: 100px !important;
-    max-height: 100px !important;
-    min-width: 100px !important;
-    min-height: 100px !important;
+    width: 200px !important;
+    height: 200px !important;
+    max-width: 200px !important;
+    max-height: 200px !important;
+    min-width: 200px !important;
+    min-height: 200px !important;
     object-fit: contain !important;
     display: inline-block !important;
     vertical-align: middle !important;
     border-radius: 50%;
-    margin-right: 20px !important;
+    margin-right: 25px !important;
 }
 </style>
 <div class="hero">
